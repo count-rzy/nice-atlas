@@ -10,9 +10,25 @@
 
 **2 континента · 9 регионов · 39 стран**
 
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![MIT](https://img.shields.io/badge/License-MIT-24292f?style=flat-square)
+
 <img src="photos/norway.jpg" alt="Норвежский фьорд — один из пейзажей атласа" width="100%">
 
 </div>
+
+## English overview
+
+Nice Atlas is an interactive geography website covering Europe and Asia. Explore regions, select countries and discover their capitals, landscapes, flags and coats of arms. Built with HTML, CSS and JavaScript, it requires no build step or backend. [Explore the atlas](https://count-rzy.github.io/nice-atlas/).
+
+## Содержание
+
+- [Как это работает](#как-это-работает)
+- [Внутри атласа](#внутри-атласа)
+- [Запуск](#запуск)
+- [Структура проекта](#структура-проекта)
+- [Частые вопросы](#частые-вопросы)
+- [Данные и изображения](#данные-и-изображения)
+- [Лицензия](#лицензия)
 
 ## Как это работает
 
@@ -56,6 +72,14 @@ download-*.py       Скрипты обновления локальных из�
 ```
 
 Python-скрипты нужны только для обновления данных и изображений. При обычном запуске сайта они не выполняются.
+
+## Частые вопросы
+
+**Нужно ли устанавливать Node.js или Python?** Нет. Для просмотра достаточно браузера. Python используется только для подготовки данных и обновления изображений.
+
+**Можно ли пользоваться атласом без интернета?** Да, после скачивания репозитория: карта, фотографии, флаги и гербы хранятся локально. Внешние ссылки и бейджи документации требуют подключения к интернету.
+
+**Где находятся сведения о лицензиях фотографий?** В файлах [photos/CREDITS.md](photos/CREDITS.md) и [photos/coats/CREDITS.md](photos/coats/CREDITS.md).
 
 ## Данные и изображения
 
