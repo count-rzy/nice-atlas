@@ -17,7 +17,7 @@ const colors=['#BC493D','#325e73','#425635'];
 let restoring=false;
 let choice='';
 function remember(){
-  if (!restoring) history.pushState({continent:state.continent,region:state.region,country:state.country,paper:paper.open,choice},'');
+  if (!restoring) history.pushState({continent:state.continent,region:state.region,country:state.country,heritage:historyPanel.open,paper:paper.open,choice},'');
 }
 function draw(tag,attrs,parent=el('ink'),label=''){
   const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
@@ -58,7 +58,7 @@ function selectPaper(id){
       copy+=' '+route.stops.map(s=>s[0]).join(' → ')+'.';
       for(const [,cx,cy] of route.stops) draw('circle',{cx,cy,r:7,fill:colors[0],stroke:'white','stroke-width':2},el('trace'));
     } else {
-      for(const width of [4,2]) draw('path',{d:route.d,fill:'none',stroke:width===4?'white':colors[+id.slice(1)],'stroke-width':width,'stroke-linecap':'round'},el('trace'));
+      for(const width of [4,2]) draw('path',{pathLength:1,d:route.d,fill:'none',stroke:width===4?'white':colors[+id.slice(1)],'stroke-width':width,'stroke-linecap':'round'},el('trace'));
     }
   }
   if(trip){
@@ -150,7 +150,7 @@ function finishIntro(){
   el('skip').hidden=true;
 }
 el('skip').onclick=finishIntro;
-el('sheet').onanimationend=finishIntro;
+el('sheet').onanimationend=e=>{if(e.target===el('sheet'))finishIntro()};
 el('directory').onchange=e=>pick(e.target.value);
 el('resetPaper').onclick=()=>pick('');
 el('dots').onclick=e=>{
@@ -173,6 +173,7 @@ paper.oncancel=e=>{
 window.onpopstate=({state:s})=>{
   restoring=true;
   try{
+    if(historyPanel.open) historyPanel.close();
     if(s?.paper && paper.open){selectPaper(s.choice);return}
     if(paper.open) exitPaper();
     if(!detail.hidden) closeDetail(true);
@@ -181,6 +182,7 @@ window.onpopstate=({state:s})=>{
       chooseContinent(s.continent);
       if(s.region!==null) chooseRegion(s.region);
       if(s.paper){openPaper();selectPaper(s.choice)}
+      else if(s.heritage) openHistory();
       else if(s.country) showCountry(s.country);
     }
   } finally {restoring=false}

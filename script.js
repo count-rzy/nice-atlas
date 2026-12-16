@@ -134,7 +134,7 @@ const owner = new Map();
 for (const [key, regions] of Object.entries(REGIONS)) {
   for (const region of regions) for (const id of region.ids) owner.set(id,key);
 }
-const WORLD_VIEW = [0,0,3600,1300];
+const WORLD_VIEW = [-60,-35,3720,1540];
 const REGION_FOCUS = {
   north: [-180,15,-50,84], isthmus: [-93,7,-77,19], islands: [-86,9,-60,28],
   caucasus: [39, 36, 52, 45],
@@ -213,12 +213,14 @@ const america = {
 for (const [id,[name,capital,fact,side='right',shift=0]] of Object.entries(america)) {
   CAPITALS[id]={name:capital,point:AMERICA.capitals[id],side,shift};
 }
-const CONTINENT_VIEW = Object.fromEntries(Object.entries(REGIONS).map(([key,regions])=>{
-  const boxes=regions.map(r=>REGION_FOCUS[r.key]);
-  const [x,y]=project([Math.min(...boxes.map(b=>b[0])),Math.max(...boxes.map(b=>b[3]))]);
-  const [east,south]=project([Math.max(...boxes.map(b=>b[2])),Math.min(...boxes.map(b=>b[1]))]);
-  return [key,[x-35,y-35,east-x+70,south-y+70]];
-}));
+function frameFeatures(ids) {
+  const bounds = MAP_DATA.filter(f => ids.includes(f.id)).map(f => featureBounds(f, [-180,-90,180,90]));
+  const [x,y,right,bottom] = [0,1,2,3].map(i => (i<2 ? Math.min : Math.max)(...bounds.map(b=>b[i])));
+  const pad = Math.max(10, Math.max(right-x,bottom-y)*.065);
+  return [x-pad,y-pad,right-x+2*pad,bottom-y+2*pad];
+}
+const CONTINENT_VIEW = Object.fromEntries(Object.entries(REGIONS).map(([key,groups]) =>
+  [key,frameFeatures(groups.flatMap(group=>group.ids))]));
 const selection = document.getElementById('selection');
 const selectionList = document.getElementById('selectionList');
 const detail = document.getElementById('detail');
@@ -262,19 +264,17 @@ function featureBounds(feature, focus) {
   return [minX,minY,maxX,maxY];
 }
 function viewForRegion(region) {
-  const focus = REGION_FOCUS[region.key];
-  const bounds = MAP_DATA.filter(feature => region.ids.includes(feature.id)).map(feature => featureBounds(feature, focus));
-  const minX = Math.min(...bounds.map(b => b[0])), minY = Math.min(...bounds.map(b => b[1]));
-  const maxX = Math.max(...bounds.map(b => b[2])), maxY = Math.max(...bounds.map(b => b[3]));
-  const minWidth = region.ids.includes('CHN') ? 1050 : ['caucasus','balkans'].includes(region.key) ? 270 : 340;
-  const width = Math.max((maxX-minX)*1.65, minWidth);
-  const height = Math.max((maxY-minY)*1.75, width*.58);
-  return [(minX+maxX-width)/2,(minY+maxY-height)/2,width,height];
+  const [x,y,w,h] = frameFeatures(region.ids);
+  if(region.key==="caucasus") return [x,y,w,h];
+  const width = Math.max(w,250);
+  const height = Math.max(h,190);
+  return [x+(w-width)/2,y+(h-height)/2,width,height];
 }
 function animateViewBox(svg, target, onComplete) {
   const current = svg.viewBox.baseVal;
   const start = [current.x,current.y,current.width,current.height];
   if (svg._animation) cancelAnimationFrame(svg._animation);
+  svg._animation=null;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || start.every((value,index) => Math.abs(value-target[index]) < .01)) {
     svg.setAttribute('viewBox', target.join(' '));
     onComplete?.();
@@ -282,7 +282,7 @@ function animateViewBox(svg, target, onComplete) {
   }
   const began = performance.now();
   function frame(now) {
-    const progress = Math.min((now-began)/1050,1);
+    const progress = Math.min((now-began)/760,1);
     const eased = .5-Math.cos(Math.PI*progress)/2;
     const value = start.map((v,i) => v+(target[i]-v)*eased);
     svg.setAttribute('viewBox',value.join(' '));
@@ -313,7 +313,7 @@ function createCapitalMarker(id) {
 }
 function sizeCapitalMarkers(svg, viewWidth) {
   const rect = svg.getBoundingClientRect();
-  const mapRect = document.querySelector('.map-area').getBoundingClientRect();
+  const mapRect = rect;
   const unit = Math.max(viewWidth / Math.max(rect.width,1), svg.viewBox.baseVal.height / Math.max(rect.height,1));
   svg.querySelectorAll('.capital-marker').forEach(marker => {
     const capital = CAPITALS[marker.dataset.id];
@@ -325,7 +325,8 @@ function sizeCapitalMarkers(svg, viewWidth) {
     let side = capital.side;
     if (side === 'right' && screenX+labelPixels+21 > mapRect.right) side = 'left';
     else if (side === 'left' && screenX-labelPixels-21 < mapRect.left) side = 'right';
-    const x = side === 'left' ? -labelWidth-13*unit : 13*unit;
+    const preferred = side === 'left' ? -labelWidth-13*unit : 13*unit;
+    const x = Math.max(mapRect.left+6-screenX,Math.min(preferred/unit,mapRect.right-6-screenX-labelPixels))*unit;
     const shift = (capital.shift || 0)*unit;
     marker.querySelector('.capital-ring').setAttribute('r',11*unit);
     marker.querySelector('.capital-dot').setAttribute('r',4.5*unit);
@@ -349,6 +350,7 @@ function hideCapitals() {
   });
 }
 function showCapitals(svg, region, viewWidth) {
+  document.getElementById("capitalLegend").hidden = false;
   sizeCapitalMarkers(svg,viewWidth);
   svg.querySelectorAll('.capital-marker').forEach(marker => {
     const visible = region.ids.includes(marker.dataset.id);
@@ -358,6 +360,7 @@ function showCapitals(svg, region, viewWidth) {
     marker.setAttribute('tabindex',visible ? '0' : '-1');
   });
   // Keep names legible where several capitals share a narrow mobile viewport.
+  const area=svg.getBoundingClientRect();
   const occupied=[];
   for(const marker of svg.querySelectorAll('.capital-marker.is-visible')){
     const box=marker.querySelector('rect');
@@ -365,11 +368,11 @@ function showCapitals(svg, region, viewWidth) {
     const y=Number(box.getAttribute('y'));
     const baseline=Number(label.getAttribute('y'));
     const unit=Number(box.getAttribute('height'))/24;
-    for(const offset of [0,-27,27,-54,54,-81,81]){
+    for(const offset of [0,-27,27,-54,54,-81,81,-108,108,-135,135,-162,162]){
       box.setAttribute('y',y+offset*unit);
       label.setAttribute('y',baseline+offset*unit);
       const b=box.getBoundingClientRect();
-      if(!occupied.some(a=>a.left<b.right && b.left<a.right && a.top<b.bottom && b.top<a.bottom)){
+      if(b.top>=area.top && b.bottom<=area.bottom && !occupied.some(a=>a.left<b.right && b.left<a.right && a.top<b.bottom && b.top<a.bottom)){
         occupied.push(b);
         break;
       }
@@ -399,6 +402,17 @@ function renderMaps() {
       fragment.append(path);
     });
     svg.append(fragment);
+    const outline=document.createElementNS(svg.namespaceURI,'path');
+    outline.id='artsakh';
+    outline.setAttribute('d',geometryPath(HERITAGE));
+    outline.setAttribute('role','button');
+    outline.setAttribute('tabindex','0');
+    outline.setAttribute('aria-label','Арцах (Нагорный Карабах), исторический контур');
+    outline.onclick=openHistory;
+    outline.onkeydown=event=>{
+      if(['Enter',' '].includes(event.key)){event.preventDefault();openHistory()}
+    };
+    svg.append(outline);
     const capitalLayer = document.createElementNS('http://www.w3.org/2000/svg','g');
     capitalLayer.setAttribute('class','capital-layer');
     const ids = Object.values(REGIONS).flatMap(regions => regions.flatMap(region => region.ids));
@@ -442,8 +456,20 @@ function updateMapClasses() {
     marker.classList.toggle('is-emphasized',state.hoverCountry === marker.dataset.id || state.country === marker.dataset.id);
   });
 }
+const historyPanel=document.getElementById('historyPanel');
+const heritageLabel=document.getElementById('heritageLabel');
+heritageLabel.onclick=openHistory;
+function openHistory(){
+  historyPanel.showModal();
+  historyPanel.scrollTop=0;
+  remember();
+}
+historyPanel.onclose=()=>{
+  if(history.state?.heritage && !historyPanel.open) history.back();
+};
 function renderList() {
   selectionList.replaceChildren();
+  window.scrollTo({top:0,behavior:"instant"});
   const region = state.region === null ? null : REGIONS[state.continent][state.region];
   const items = region ? region.ids.map(id => ({ name: COUNTRIES[id].name, id })) : REGIONS[state.continent];
   const totalCountries = region ? region.ids.length : new Set(items.flatMap(item => item.ids)).size;
@@ -485,6 +511,16 @@ function renderList() {
     }
     selectionList.append(button);
   });
+  const caucasus=region?.key==='caucasus';
+  worldMap.classList.toggle('caucasus',caucasus);
+  heritageLabel.hidden=!caucasus;
+  if(caucasus){
+    const link=document.createElement('button');
+    link.className='heritage-link';
+    link.textContent='Арцах (Нагорный Карабах) · история и культура';
+    link.onclick=openHistory;
+    selectionList.append(link);
+  }
 }
 function setHoverRegion(index) {
   state.hoverRegion = index;
@@ -582,11 +618,14 @@ function showCountry(id) {
     openPaper();
     return;
   }
+  tooltip.hidden=true;
   const wasOpen = !detail.hidden && !detail.classList.contains('is-closing');
   if (detailCloseTimer) clearTimeout(detailCloseTimer);
   detailCloseTimer = null;
   detail.classList.remove('is-closing');
   state.country = id;
+  hideCapitals();
+  animateViewBox(worldMap,frameFeatures([id]));
   const country = COUNTRIES[id];
   const region = REGIONS[state.continent][state.region];
   document.getElementById('detailName').textContent = country.name;
@@ -599,12 +638,15 @@ function showCountry(id) {
   const detailPhotoLink = document.getElementById('photoLink');
   detailPhotoLink.hidden = !PHOTO_SOURCE[id];
   if (PHOTO_SOURCE[id]) detailPhotoLink.href = `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(PHOTO_SOURCE[id]).replaceAll('%20','_')}`;
+  media.classList.remove("arrived");
   media.style.backgroundImage = 'linear-gradient(145deg,#72877e,#30453f)';
   const photo = new Image();
-  photo.onload = () => { if (state.country === id) media.style.backgroundImage = `url("photos/${country.photo}")`; };
+  photo.onload = () => { if (state.country !== id) return; media.classList.add("arrived"); media.style.backgroundImage = `url("photos/${country.photo}")`; };
   photo.src = `photos/${country.photo}`;
   const flag = document.getElementById('detailFlag');
   const flagFallback = document.getElementById('flagFallback');
+  flag.style.visibility="hidden";
+  flag.onload=()=>flag.style.visibility="visible";
   flag.hidden = false;
   flagFallback.hidden = true;
   flag.alt = `Флаг: ${country.name}`;
@@ -620,12 +662,13 @@ function showCountry(id) {
   const coatLabel = document.getElementById('coatLabel');
   coatLabel.textContent = country.emblemLabel || 'ГЕРБ';
   coatFallback.textContent = country.emblemLabel ? 'Эмблема недоступна' : 'Герб недоступен';
+  coat.style.visibility="hidden";
   coat.hidden = false;
   coatFallback.hidden = true;
   coat.alt = `${country.emblemLabel || 'Герб'}: ${country.name}`;
   coat.onerror = () => { if (state.country === id) { coat.hidden = true; coatFallback.hidden = false; } };
   coat.src = `photos/coats/${id.toLowerCase()}.png`;
-  coat.onload = () => { if (state.country === id) coatFallback.hidden = true; };
+  coat.onload = () => { coat.style.visibility="visible"; if (state.country === id) coatFallback.hidden = true; };
   app.inert = true;
   detail.hidden = false;
   for (const pane of detail.querySelectorAll('.detail-card, .detail-content, .detail-media')) pane.scrollTop = 0;
@@ -642,6 +685,9 @@ function closeDetail(immediate=false) {
   detail.classList.add('is-closing');
   document.body.style.overflow = '';
   state.country = null;
+  const region=REGIONS[state.continent][state.region];
+  const target=viewForRegion(region);
+  animateViewBox(worldMap,target,()=>showCapitals(worldMap,region,target[2]));
   updateMapClasses();
   if (immediate!==true) remember();
   const finish = () => {
@@ -677,6 +723,8 @@ function goBack() {
   state.hoverRegion = null;
   state.hoverCountry = null;
   hideCapitals();
+  worldMap.classList.remove('caucasus');
+  heritageLabel.hidden=true;
   delete app.dataset.continent;
   app.dataset.step = 'continent';
   animateViewBox(worldMap,WORLD_VIEW);
@@ -690,6 +738,10 @@ function goBack() {
 }
 
 renderMaps();
+new ResizeObserver(() => {
+  if (worldMap.classList.contains('has-capitals') && state.region!==null)
+    showCapitals(worldMap,REGIONS[state.continent][state.region],worldMap.viewBox.baseVal.width);
+}).observe(worldMap);
 updateMapClasses();
 document.getElementById('metricContinents').textContent = String(Object.keys(REGIONS).length).padStart(2,'0');
 document.getElementById('metricRegions').textContent = String(Object.values(REGIONS).flat().length).padStart(2,'0');
@@ -701,7 +753,7 @@ document.getElementById('detailClose').addEventListener('click',closeDetail);
 document.getElementById('detailBackdrop').addEventListener('click',closeDetail);
 document.getElementById('nextCountry').addEventListener('click',() => { const ids = REGIONS[state.continent][state.region].ids; showCountry(ids[(ids.indexOf(state.country)+1)%ids.length]); });
 document.addEventListener('keydown',event => {
-  if (document.querySelector('#paper').open) return;
+  if (historyPanel.open || document.querySelector('#paper').open) return;
   if (event.key === 'Tab' && !detail.hidden) {
     const controls = [...detail.querySelectorAll('button, a[href]')].filter(node => !node.hidden && node.getClientRects().length);
     const first = controls[0];

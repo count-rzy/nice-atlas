@@ -85,3 +85,5 @@
 Coat of arms :Lokal_Profil and Myriam Thyes; лицензия: Public domain.
 - **do.png** — [Flag of the Dominican Republic.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Dominican_Republic.svg); автор: Juan Pablo Duarte; лицензия: Public domain.
 - **tt.png** — [Flag of Trinidad and Tobago.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Trinidad_and_Tobago.svg); автор: See File history, below, for details.; лицензия: Public domain.
+
+- **gandzasar.jpg** — [Gandzasar monastery](https://commons.wikimedia.org/wiki/File:Gandzasar_monastery.jpg), Nungas, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Миниатюра Commons, 1280 пикселей по ширине.

@@ -51,7 +51,7 @@
 @media(prefers-reduced-motion:reduce){.capital-ring{animation:none!important}}
 
 /* One uninterrupted map replaces the two continent panes. */
-.main{height:100svh}
+
 .maps{display:block;pointer-events:auto}
 .maps .geo-map{width:120%;height:100%;left:-10%;top:0}
 .main[data-continent] .maps .geo-map{width:120%;height:100%;left:-10%;top:0}
@@ -114,7 +114,7 @@
 .directions .continent-select-name{font-size:clamp(17px,2vw,32px)}
 .main[data-continent] .directions{display:none}
 .main .maps .geo-map,.main[data-continent] .maps .geo-map{left:0;width:100%}
-.main[data-step=continent] .maps{bottom:14%}
+
 .main[data-step=continent] .country-path{stroke-width:.65}
 .main[data-continent=america] .country-path{stroke-width:1}
 .main[data-continent=america] .selection-item{min-height:44px}
@@ -123,7 +123,7 @@
 .directions .continent-select{padding:8px 12px;grid-template-columns:1fr 1.6fr 20px}
 .directions .continent-select-name{grid-column:2;margin:0;font-size:20px}
 .directions .continent-select-arrow{grid-column:3}
-.main[data-step=continent] .maps{bottom:38%}
+
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-delay:0s!important;transition-delay:0s!important}}
 @media(pointer:coarse){.selection-actions button,.detail-close{min-width:44px;min-height:44px}}
@@ -142,11 +142,11 @@
 }
 .main {
   height: auto;
-  min-height: calc(100dvh - 84px);
+  min-height: 100dvh;
   align-items: stretch;
 }
 .main[data-step=region], .main[data-step=country] {
-  min-height: calc(100dvh - 84px);
+  min-height: 100dvh;
 }
 .intro { min-width: 0; gap: 24px; }
 .main[data-step=region] .intro, .main[data-step=country] .intro {
@@ -204,7 +204,7 @@
 }
 @media (max-width: 760px) {
   .main, .main[data-step=region], .main[data-step=country] {
-    min-height: calc(100dvh - 67px);
+    min-height: 100dvh;
   }
   .main[data-step=continent] .intro { height: auto; min-height: 350px; }
 }
@@ -230,3 +230,85 @@
 @media (prefers-reduced-motion: reduce) {
   .detail-card, .detail-media, .detail-content { animation: none !important; }
 }
+
+/* Reserve separate tracks for map furniture and the projected artwork. */
+.map-area {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-template-rows: auto minmax(300px,1fr) auto;
+  padding: 24px 3%;
+  gap: 12px;
+  height: max(440px,100dvh);
+  position: sticky;
+  top: 0;
+}
+.maps, .directions, .map-overlay-top, .map-scale, .map-hint {
+  position: relative;
+  inset: auto;
+}
+.maps { grid-area: 2 / 1 / 3 / -1; }
+.map-overlay-top { grid-area: 1 / 1 / 2 / -1; flex-wrap: wrap; }
+.directions { grid-area: 3 / 1 / 4 / -1; }
+.map-scale, .map-hint { grid-row: 3; }
+.map-hint { text-align: right; }
+.main .maps .geo-map, .main[data-continent] .maps .geo-map {
+  inset: 0;
+  height: 100%;
+  width: 100%;
+}
+.main[data-continent] .country-path.is-dimmed {
+  opacity: 0;
+  pointer-events: none;
+}
+.country-path { stroke-linejoin: round; }
+@media(max-width: 760px) {
+  .map-area { position: relative; height: auto; min-height: 0; }
+  .selection-list { grid-template-columns: 1fr; }
+  .intro, .main[data-step=continent] .intro { min-height: 0; }
+}
+@media(max-width: 460px) {
+  .intro-metrics { gap: 4px; }
+  .intro-metrics span, .eyebrow, h1, .continent-select-name { overflow-wrap: anywhere; }
+  .intro-progress { display: none; }
+  .media-kicker { padding-right: 44px; }
+}
+
+#artsakh { display:none; fill:#72244522; stroke:#702741; stroke-dasharray:4 3; stroke-width:2; vector-effect:non-scaling-stroke; cursor:pointer; }
+.caucasus.has-capitals #artsakh { display:block; }
+#artsakh:hover, #artsakh:focus-visible { fill:#72244577; stroke-width:3; }
+.heritage-link, #heritageLabel {
+  color:#702741;
+  cursor:pointer;
+  font: bold 13px/1.5 var(--font-sans);
+  text-align:left;
+  padding:12px 0;
+  border:0;
+  background:transparent;
+}
+#heritageLabel { grid-area:3/1/4/-1; justify-self:center; padding:6px; }
+#heritageLabel::before { content:''; display:inline-block; width:24px; border-top:2px dashed; vertical-align:middle; margin-right:8px; }
+.map-area:has(#heritageLabel:not([hidden])) :is(.map-scale,.map-hint) { display:none; }
+body:has(#historyPanel[open]) { overflow:hidden; }
+#historyPanel { width:min(570px,94vw); max-height:92dvh; padding:0; border:0; color:var(--ink); }
+#historyPanel::backdrop { background:#15201dbb; }
+#historyPanel form { position:sticky; top:0; height:0; text-align:right; }
+#historyPanel button { width:44px; height:44px; background:var(--ink); color:white; border:0; cursor:pointer; }
+#historyPanel img { width:100%; height:clamp(145px,32dvh,300px); object-fit:cover; }
+#historyPanel section { padding:20px 6%; line-height:1.55; }
+#historyPanel h2 { font:normal 32px/1.1 var(--font-serif); margin:16px 0; }
+#historyPanel a { color:var(--red-dark); font-size:12px; }
+
+@media (prefers-reduced-motion:no-preference) {
+  .main[data-step=continent] .maps { animation: copyIn .72s both; }
+  .directions button { animation: choiceIn .48s .1s backwards; }
+  .directions button:nth-child(2) { animation-delay:.18s; }
+  .directions button:nth-child(3) { animation-delay:.26s; }
+  .detail-media.arrived { animation: photoArrival .85s ease-out; }
+  .detail .insignia, .detail .detail-copy { animation: copyIn .42s .1s backwards; }
+  .detail .detail-copy { animation-delay:.16s; }
+  .capital-ring { animation:none; }
+  .has-capitals .is-visible .capital-ring { animation:capitalPulse 1.35s ease-out 1; }
+  .selection-actions button:hover { transform:translateY(-2px); }
+}
+@keyframes choiceIn { from { opacity:0; translate:0 8px; } }
+@keyframes photoArrival { from { background-position:50% 46%; } }

@@ -118,6 +118,55 @@ try {
     }
     console.log(`Viewport matrix: ${checked} configurations PASS (CSS viewport equivalents, not native browser zoom)`);
   }
+  if(process.env.SHOWCASE){
+    await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    for(const [w,h] of [[1365,600],[1366,768],[1440,900],[1920,1080],[768,1024],[390,844],[360,740]]) for(const z of [1,1.25,1.5]){
+      await send('Emulation.setDeviceMetricsOverride',{width:Math.round(w/z),height:Math.round(h/z),deviceScaleFactor:z,mobile:false});
+      const failures=await evaluate(`(()=>{
+        const bad=[];
+        if(state.continent){state.region=null;goBack()}
+        const check=()=>{
+          const area=worldMap.getBoundingClientRect();
+          if(document.documentElement.scrollWidth>innerWidth||area.width<100||area.height<100) bad.push(['layout',innerWidth,area.width,area.height]);
+          for(const p of document.querySelectorAll('.country-path.is-target,.capital-marker.is-visible rect')){
+            const b=p.getBoundingClientRect();
+            if(b.left<area.left-1||b.right>area.right+1||b.top<area.top-1||b.bottom>area.bottom+1)bad.push(p.dataset.id||p.parentNode.dataset.id);
+          }
+        };
+        check();
+        for(const c of Object.keys(REGIONS)){
+          chooseContinent(c);check();
+          REGIONS[c].forEach((r,i)=>{chooseRegion(i);check()});
+        }
+        chooseContinent('america');
+        chooseRegion(0);
+        showCountry('USA');
+        directory.value='CO';
+        directory.dispatchEvent(new Event('change'));
+        if(!subject.textContent.includes('Colorado')) bad.push('Colorado');
+        for(const button of document.querySelectorAll('#roads button')){
+          button.click();
+          if(!trace.childElementCount || paper.scrollWidth>paper.clientWidth+1) bad.push('route');
+        }
+        document.getElementById('exitPaper').click();
+        chooseContinent('america');
+        return bad;
+      })()`);
+      console.log(w,h,z,JSON.stringify(failures));
+      if(failures.length) throw Error('Map bounds failed');
+      if(z===1 && [1365,390].includes(w)){
+        await evaluate("document.querySelector('.map-area').scrollIntoView({behavior:'instant'})");
+        await writeFile('tests/screenshots/atlas-'+w+'.png',Buffer.from((await send('Page.captureScreenshot')).data,'base64'));
+      }
+    }
+    await evaluate("chooseContinent('europe');chooseRegion(0);document.querySelector('.heritage-link').click()");
+    if(!await evaluate("historyPanel.open && historyPanel.contains(document.activeElement)")) throw Error('History focus');
+    for(const method of ['back','forward','back']){
+      await evaluate(`new Promise(resolve=>{addEventListener('popstate',()=>resolve(true),{once:true});history.${method}()})`);
+      if(await evaluate('historyPanel.open')!==(method==='forward')) throw Error('History restoration');
+    }
+    await evaluate('state.region=null;goBack()');
+  }
   const codes=await evaluate(`Object.values(REGIONS).flatMap(groups=>groups.flatMap(region=>region.ids))`);
   const north=await evaluate(`REGIONS.america.flatMap(region=>region.ids)`);
   if(north.length!==16) throw new Error(`Expected 16 North American countries, found ${north.length}`);

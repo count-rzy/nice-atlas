@@ -86,3 +86,12 @@ body:has(#paper[open]){overflow:hidden}
   #paper nav { gap: 4px; }
   #paper nav button { flex: 1 1 auto; }
 }
+
+@media (prefers-reduced-motion:no-preference) {
+  #land path { transition:fill .22s,opacity .22s; }
+  #trace path { stroke-dasharray:1; animation:inkRoute .7s ease-out; }
+  #trace circle { animation:fade .32s both; }
+  .opening .fold:after { animation:crease .8s ease-out; }
+}
+@keyframes inkRoute { from { stroke-dashoffset:1; } }
+@keyframes crease { from { opacity:.15; } }

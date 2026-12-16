@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="map-data.js" defer></script>
   <script defer src="america-data.js"></script>
+  <script defer src="heritage.js"></script>
   <script src="script.js" defer></script>
   <script defer src="retro.js"></script>
   <link rel="stylesheet" href="retro.css">
@@ -44,6 +45,7 @@
         </nav>
         <div class="map-overlay-top" id="mapOverlayTop" hidden><span class="map-overlay-dot"></span><span id="mapStatus">ЕВРОПА</span><span class="capital-legend" id="capitalLegend" hidden><span></span> СТОЛИЦЫ</span><span class="map-overlay-coords" id="mapCoords">48° 51′ N · 2° 21′ E</span></div>
         <div class="map-scale" id="mapScale" hidden><span>ГРАНИЦЫ СТРАН / NATURAL EARTH</span></div>
+        <button id="heritageLabel" hidden>Арцах · исторический контур</button>
         <div class="map-hint" id="mapHint" hidden>Наведите на выделенную страну, чтобы увидеть регион</div>
       </section>
 
@@ -58,6 +60,18 @@
       </article>
     </div>
   </div>
+  <dialog id="historyPanel" aria-labelledby="historyTitle">
+    <form method="dialog"><button autofocus aria-label="Закрыть историческую справку">✕</button></form>
+    <img src="photos/gandzasar.jpg" loading="lazy" alt="Армянский монастырь Гандзасар">
+    <section>
+      <a href="https://commons.wikimedia.org/wiki/File:Gandzasar_monastery.jpg" target="_blank" rel="noopener">Гандзасар · Nungas · CC BY-SA 4.0 ↗</a>
+      <h2 id="historyTitle">Арцах (Нагорный Карабах)</h2>
+      <p>В горах Малого Кавказа сохранились памятники средневековой армянской культуры. Среди них — монастырь Гандзасар с церковью Святого Иоанна Крестителя.</p>
+      <p>В 1923 году в составе Азербайджанской ССР создали Нагорно-Карабахскую автономную область с преимущественно армянским населением. В ходе конфликта здесь возникла непризнанная республика. После наступления Азербайджана в сентябре 2023 года почти всё армянское население покинуло регион.</p>
+      <p>Нагорный Карабах международно признан частью Азербайджана и находится под его контролем.</p>
+      <small>Пунктир показывает Арцах по версии Natural Earth 5.1.2 (2022). Это исторический слой. Он не обозначает современную государственную границу или границу советской автономии.</small>
+    </section>
+  </dialog>
   <dialog id="paper" aria-labelledby="mast">
     <nav>
       <button id="exitPaper" autofocus>← Северная Америка</button>
