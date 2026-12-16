@@ -1,4 +1,10 @@
+const names = {europe:'Европа',asia:'Азия',america:'Северная Америка'};
 const REGIONS = {
+  america: [
+    {name:'Канада, США и Мексика',ids:['CAN','USA','MEX'],key:'north'},
+    {name:'Центральная Америка',ids:['BLZ','GTM','SLV','HND','NIC','CRI','PAN'],key:'isthmus'},
+    {name:'Карибский регион',ids:['BHS','CUB','JAM','HTI','DOM','TTO'],key:'islands'}
+  ],
   europe: [
     { name: 'Кавказ', ids: ['GEO', 'ARM', 'AZE'], key: 'caucasus' },
     { name: 'Пиренейский полуостров', ids: ['ESP', 'PRT', 'AND'], key: 'iberia' },
@@ -99,12 +105,13 @@ const PHOTO_SOURCE = {
 };
 const FLAG_CODE = { GEO:'ge', ARM:'am', AZE:'az', ESP:'es', PRT:'pt', AND:'ad', FRA:'fr', CHE:'ch', ITA:'it', DEU:'de', POL:'pl', UKR:'ua', MDA:'md', SVK:'sk', NOR:'no', FIN:'fi', SWE:'se', GRC:'gr', SRB:'rs', BGR:'bg', MNE:'me', MKD:'mk', ALB:'al', CHN:'cn', KOR:'kr', JPN:'jp', TWN:'tw', SAU:'sa', ARE:'ae', OMN:'om', JOR:'jo', IRQ:'iq', PSX:'ps', THA:'th', IDN:'id', MYS:'my', SGP:'sg', VNM:'vn', PHL:'ph' };
 
-const CONTINENT_VIEW = {
-  europe: [1620, 130, 930, 550],
-  asia: [1960, 40, 1700, 850]
-};
-const WORLD_VIEW = [1500, 80, 2100, 850];
+const owner = new Map();
+for (const [key, regions] of Object.entries(REGIONS)) {
+  for (const region of regions) for (const id of region.ids) owner.set(id,key);
+}
+const WORLD_VIEW = [0,0,3600,1300];
 const REGION_FOCUS = {
+  north: [-180,15,-50,84], isthmus: [-93,7,-77,19], islands: [-86,9,-60,28],
   caucasus: [39, 36, 52, 45],
   iberia: [-12, 34, 6, 46],
   central: [-12, 35, 20, 57],
@@ -160,7 +167,34 @@ const CAPITALS = {
 const state = { continent: null, region: null, country: null, hoverRegion: null, hoverCountry: null };
 const app = document.getElementById('app');
 const worldMap = document.getElementById('mapWorld');
-const maps = { europe: worldMap, asia: worldMap };
+const america = {
+  CAN:['Канада','Оттава','Три океана омывают берега Канады.','left',-16],
+  USA:['США','Вашингтон','America on Paper','right',14],
+  MEX:['Мексика','Мехико','Между Калифорнийским заливом и Тихим океаном вытянулся полуостров Нижняя Калифорния.'],
+  BLZ:['Белиз','Бельмопан','Барьерный риф тянется вдоль карибского берега Белиза.','right',-28],
+  GTM:['Гватемала','Гватемала','На севере страны среди лесов Петена находится город майя Тикаль.','left',-24],
+  SLV:['Сальвадор','Сан-Сальвадор','Всё морское побережье страны выходит к Тихому океану.','left',10],
+  HND:['Гондурас','Тегусигальпа','На юге страна выходит к заливу Фонсека.'],
+  NIC:['Никарагуа','Манагуа','К югу от столицы лежит озеро Никарагуа.','right',19],
+  CRI:['Коста-Рика','Сан-Хосе','За горными хребтами Центральной долины лежат два побережья.','left',22],
+  PAN:['Панама','Панама','Панамский канал соединяет Атлантический и Тихий океаны.','right',25],
+  BHS:['Багамы','Нассау','Столица находится на острове Нью-Провиденс.'],
+  CUB:['Куба','Гавана','Гавана выросла вокруг бухты на северном берегу Кубы.','left'],
+  JAM:['Ямайка','Кингстон','Голубые горы поднимаются к востоку от столицы.','left',20],
+  HTI:['Гаити','Порт-о-Пренс','Страна занимает западную часть острова Гаити.','left',-13],
+  DOM:['Доминиканская Республика','Санто-Доминго','На востоке острова Гаити река Осама впадает в Карибское море.'],
+  TTO:['Тринидад и Тобаго','Порт-оф-Спейн','Тринидад отделён от Венесуэлы заливом Пария.','left']
+};
+for (const [id,[name,capital,fact,side='right',shift=0]] of Object.entries(america)) {
+  CAPITALS[id]={name:capital,point:AMERICA.capitals[id],side,shift};
+  COUNTRIES[id]={name,summary:'Столица · '+capital,fact};
+}
+const CONTINENT_VIEW = Object.fromEntries(Object.entries(REGIONS).map(([key,regions])=>{
+  const boxes=regions.map(r=>REGION_FOCUS[r.key]);
+  const [x,y]=project([Math.min(...boxes.map(b=>b[0])),Math.max(...boxes.map(b=>b[3]))]);
+  const [east,south]=project([Math.max(...boxes.map(b=>b[2])),Math.min(...boxes.map(b=>b[1]))]);
+  return [key,[x-35,y-35,east-x+70,south-y+70]];
+}));
 const selection = document.getElementById('selection');
 const selectionList = document.getElementById('selectionList');
 const detail = document.getElementById('detail');
@@ -182,12 +216,7 @@ function continentCoordinates(continent) {
   const [x, y, width, height] = CONTINENT_VIEW[continent];
   return formatCoordinates((x + width / 2) / 10 - 180, 90 - (y + height / 2) / 10);
 }
-function continentAt(event) {
-  const point = worldMap.createSVGPoint();
-  point.x = event.clientX;
-  point.y = event.clientY;
-  return point.matrixTransform(worldMap.getScreenCTM().inverse()).x < 2350 ? 'europe' : 'asia';
-}
+
 function ringPath(ring) { return ring.map((point, index) => { const [x,y] = project(point); return `${index ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`; }).join('') + 'Z'; }
 function geometryPath(geometry) {
   const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
@@ -304,6 +333,24 @@ function showCapitals(svg, region, viewWidth) {
     marker.setAttribute('aria-hidden',String(!visible));
     marker.setAttribute('tabindex',visible ? '0' : '-1');
   });
+  // Keep names legible where several capitals share a narrow mobile viewport.
+  const occupied=[];
+  for(const marker of svg.querySelectorAll('.capital-marker.is-visible')){
+    const box=marker.querySelector('rect');
+    const label=marker.querySelector('text');
+    const y=Number(box.getAttribute('y'));
+    const baseline=Number(label.getAttribute('y'));
+    const unit=Number(box.getAttribute('height'))/24;
+    for(const offset of [0,-27,27,-54,54,-81,81]){
+      box.setAttribute('y',y+offset*unit);
+      label.setAttribute('y',baseline+offset*unit);
+      const b=box.getBoundingClientRect();
+      if(!occupied.some(a=>a.left<b.right && b.left<a.right && a.top<b.bottom && b.top<a.bottom)){
+        occupied.push(b);
+        break;
+      }
+    }
+  }
   svg.classList.add('has-capitals');
   document.getElementById('capitalLegend').hidden = false;
 }
@@ -317,8 +364,11 @@ function renderMaps() {
       path.setAttribute('fill-rule','evenodd');
       path.setAttribute('class','country-path');
       path.dataset.id = feature.id;
-      path.setAttribute('aria-label',feature.name);
-      path.addEventListener('click',event => state.continent ? countryPathClick(feature.id) : chooseContinent(continentAt(event)));
+
+      path.addEventListener('click',() => {
+        if (state.continent) countryPathClick(feature.id);
+        else if (owner.has(feature.id)) chooseContinent(owner.get(feature.id));
+      });
       path.addEventListener('mouseenter',event => countryPathEnter(event,feature.id));
       path.addEventListener('mousemove',moveTooltip);
       path.addEventListener('mouseleave',() => { tooltip.hidden = true; clearHover(); });
@@ -352,9 +402,17 @@ function updateMapClasses() {
     path.classList.toggle('is-dimmed',Boolean(state.continent) && !isTarget);
     path.classList.toggle('is-selected',state.country === id);
     path.classList.toggle('is-hovered',(state.hoverRegion !== null && REGIONS[state.continent][state.hoverRegion].ids.includes(id)) || state.hoverCountry === id);
-    path.style.cursor = isTarget ? 'pointer' : 'default';
-    if (isTarget) { path.setAttribute('tabindex','0'); path.setAttribute('role','button'); }
-    else { path.removeAttribute('tabindex'); path.removeAttribute('role'); }
+    path.style.cursor = isTarget || (!state.continent && owner.has(id)) ? 'pointer' : 'default';
+    if (isTarget) {
+      path.setAttribute('tabindex','0');
+      path.setAttribute('role','button');
+      path.setAttribute('aria-label',COUNTRIES[id].name);
+    }
+    else {
+      path.removeAttribute('aria-label');
+      path.removeAttribute('tabindex');
+      path.removeAttribute('role');
+    }
   });
   document.querySelectorAll('.capital-marker').forEach(marker => {
     marker.classList.toggle('is-emphasized',state.hoverCountry === marker.dataset.id || state.country === marker.dataset.id);
@@ -370,13 +428,25 @@ function renderList() {
     : totalCountries % 10 >= 2 && totalCountries % 10 <= 4 ? 'СТРАНЫ' : 'СТРАН';
   document.getElementById('selectionCount').textContent = region
     ? `${String(totalCountries).padStart(2,'0')} ${countryWord} · СТОЛИЦЫ НА КАРТЕ`
-    : `${String(items.length).padStart(2,'0')} МАРШРУТОВ · ${totalCountries} СТРАН`;
+    : `${String(items.length).padStart(2,'0')} РЕГ. · ${totalCountries} ${countryWord}`;
   items.forEach((item,index) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = `selection-item ${region ? 'is-country' : 'is-region'}`;
     button.style.setProperty('--item-delay',`${index*45}ms`);
-    button.innerHTML = `<span class="selection-index">0${index+1}</span><span class="selection-label"><span class="selection-name">${item.name}</span>${region ? `<span class="selection-subline">${CAPITALS[item.id].name}</span>` : ''}</span>${region ? '' : `<span class="selection-meta">${String(item.ids.length).padStart(2,'0')}</span>`}<span class="selection-arrow">↗</span>`;
+    function span(type,text,parent=button){
+      const node=document.createElement('span');
+      node.className='selection-'+type;
+      node.textContent=text;
+      parent.append(node);
+      return node;
+    }
+    span('index',String(index+1).padStart(2,'0'));
+    const label=span('label','');
+    span('name',item.name,label);
+    if(region) span('subline',item.id==='USA'?'Вашингтон · America on Paper':CAPITALS[item.id].name,label);
+    else span('meta',String(item.ids.length).padStart(2,'0'));
+    span('arrow','→');
     button.addEventListener('click',() => region ? showCountry(item.id) : chooseRegion(index));
     if (!region) {
       button.addEventListener('mouseenter',() => setHoverRegion(index));
@@ -413,6 +483,8 @@ function clearHover() {
 }
 function chooseContinent(continent) {
   hideCapitals();
+  tooltip.hidden = true;
+  state.hoverRegion = null;
   state.continent = continent;
   state.region = null;
   state.country = null;
@@ -423,15 +495,18 @@ function chooseContinent(continent) {
   document.getElementById('mapOverlayTop').hidden = false;
   document.getElementById('mapScale').hidden = false;
   document.getElementById('mapHint').hidden = false;
-  document.getElementById('mapStatus').textContent = continent === 'europe' ? 'ЕВРОПА' : 'АЗИЯ';
+  document.getElementById('mapStatus').textContent = names[continent].toUpperCase();
   document.getElementById('mapCoords').textContent = continentCoordinates(continent);
   document.getElementById('selectionLabel').textContent = 'ВЫБЕРИТЕ РЕГИОН';
-  setIntro('02 / РЕГИОН','НАЧИНАЕМ ПУТЕШЕСТВИЕ',continent === 'europe' ? 'Европа.<br><em>Ближе к деталям.</em>' : 'Азия.<br><em>Ближе к деталям.</em>','Отметьте регион на карте или выберите его из списка.','ВЫБЕРИТЕ РЕГИОН');
-  animateViewBox(maps[continent],CONTINENT_VIEW[continent]);
+  document.getElementById('mapHint').textContent = 'Выберите выделенный регион';
+  setIntro('02 / РЕГИОН','НАЧИНАЕМ ПУТЕШЕСТВИЕ',names[continent]+'.<br><em>Ближе к деталям.</em>','Отметьте регион на карте или выберите его из списка.','ВЫБЕРИТЕ РЕГИОН');
+  animateViewBox(worldMap,CONTINENT_VIEW[continent]);
   renderList();
   updateMapClasses();
+  remember();
 }
 function chooseRegion(index) {
+  tooltip.hidden = true;
   hideCapitals();
   state.region = index;
   state.country = null;
@@ -447,7 +522,8 @@ function chooseRegion(index) {
   setIntro('03 / СТРАНА',region.name.toLocaleUpperCase('ru'),'Выберите<br><em>страну.</em>','Нажмите на её контур или название, чтобы открыть короткую историю и пейзаж.','ВЫБЕРИТЕ СТРАНУ');
   renderList();
   updateMapClasses();
-  const svg = maps[state.continent];
+  remember();
+  const svg = worldMap;
   const target = viewForRegion(region);
   animateViewBox(svg,target,() => {
     if (state.region === index && state.continent) showCapitals(svg,region,target[2]);
@@ -477,6 +553,11 @@ function moveTooltip(event) {
   tooltip.style.top = `${event.clientY-rect.top-20}px`;
 }
 function showCountry(id) {
+  if (id==='USA') {
+    if (!detail.hidden) closeDetail(true);
+    openPaper();
+    return;
+  }
   const wasOpen = !detail.hidden && !detail.classList.contains('is-closing');
   if (detailCloseTimer) clearTimeout(detailCloseTimer);
   detailCloseTimer = null;
@@ -485,58 +566,82 @@ function showCountry(id) {
   const country = COUNTRIES[id];
   const region = REGIONS[state.continent][state.region];
   document.getElementById('detailName').textContent = country.name;
-  document.getElementById('detailRegion').textContent = `${region.name.toLocaleUpperCase('ru')} / ${state.continent === 'europe' ? 'ЕВРОПА' : 'АЗИЯ'}`;
+  document.getElementById('detailRegion').textContent = `${region.name.toLocaleUpperCase('ru')} / ${names[state.continent].toUpperCase()}`;
   document.getElementById('detailSummary').textContent = country.summary;
   document.getElementById('detailFact').textContent = country.fact;
   document.getElementById('detailNumber').textContent = String(region.ids.indexOf(id)+1).padStart(2,'0');
-  const flag = document.getElementById('detailFlag');
-  flag.src = `photos/flags/${FLAG_CODE[id]}.png`;
-  flag.alt = `Флаг: ${country.name}`;
-  document.getElementById('detailMedia').style.backgroundImage = `url("photos/${country.photo}")`;
-  document.getElementById('photoLink').href = `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(PHOTO_SOURCE[id]).replaceAll('%20','_')}`;
-  const coat = document.getElementById('detailCoat');
-  coat.hidden = false;
-  coat.src = `photos/coats/${id.toLowerCase()}.png`;
-  coat.alt = `Герб: ${country.name}`;
-  coat.onerror = () => { coat.hidden = true; document.getElementById('coatFallback').hidden = false; };
-  coat.onload = () => { document.getElementById('coatFallback').hidden = true; };
+  const local = Boolean(america[id]);
+  detail.querySelector('.insignia').hidden = local;
+  document.getElementById('photoLink').hidden = local;
+  const media=document.getElementById('detailMedia');
+  media.querySelector('svg')?.remove();
+  if (local) {
+    media.style.backgroundImage='linear-gradient(145deg,#72877e,#30453f)';
+    const outline=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    outline.setAttribute('aria-hidden','true');
+    const path=worldMap.querySelector('path[data-id="'+id+'"]').cloneNode(false);
+    for(const key of ['role','class','style','tabindex','aria-label','data-id']) path.removeAttribute(key);
+    outline.append(path);
+    media.prepend(outline);
+    const {x,y,width,height}=worldMap.querySelector('path[data-id="'+id+'"]').getBBox();
+    if(width && height) outline.setAttribute('viewBox',[x,y,width,height].join(' '));
+  } else {
+    const flag = document.getElementById('detailFlag');
+    flag.src = `photos/flags/${FLAG_CODE[id]}.png`;
+    flag.alt = `Флаг: ${country.name}`;
+    document.getElementById('detailMedia').style.backgroundImage = `url("photos/${country.photo}")`;
+    document.getElementById('photoLink').href = `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(PHOTO_SOURCE[id]).replaceAll('%20','_')}`;
+    const coat = document.getElementById('detailCoat');
+    coat.hidden = false;
+    coat.src = `photos/coats/${id.toLowerCase()}.png`;
+    coat.alt = `Герб: ${country.name}`;
+    coat.onerror = () => { coat.hidden = true; document.getElementById('coatFallback').hidden = false; };
+    coat.onload = () => { document.getElementById('coatFallback').hidden = true; };
+  }
+  app.inert = true;
   detail.hidden = false;
   detail.classList.remove('is-refreshing');
   if (wasOpen) { void detail.offsetWidth; detail.classList.add('is-refreshing'); }
   document.body.style.overflow = 'hidden';
   document.getElementById('detailClose').focus();
   updateMapClasses();
+  remember();
 }
-function closeDetail() {
-  if (detail.hidden || detail.classList.contains('is-closing')) return;
+function closeDetail(immediate=false) {
+  if (detail.hidden || (immediate!==true && detail.classList.contains('is-closing'))) return;
+  clearTimeout(detailCloseTimer);
   detail.classList.add('is-closing');
   document.body.style.overflow = '';
   state.country = null;
   updateMapClasses();
+  if (immediate!==true) remember();
   const finish = () => {
     detail.hidden = true;
+    app.inert = false;
     detail.classList.remove('is-closing','is-refreshing');
     detailCloseTimer = null;
-    selectionList.querySelector('.selection-item')?.focus();
+    selectionList.querySelector('.selection-item')?.focus({preventScroll:true});
   };
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
+  if (immediate===true || window.matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
   else detailCloseTimer = window.setTimeout(finish,300);
 }
 function goBack() {
+  tooltip.hidden = true;
   if (!detail.hidden) { closeDetail(); return; }
   if (state.region !== null) {
     hideCapitals();
     state.region = null;
     state.hoverCountry = null;
     app.dataset.step = 'region';
-    document.getElementById('mapStatus').textContent = state.continent === 'europe' ? 'ЕВРОПА' : 'АЗИЯ';
+    document.getElementById('mapStatus').textContent = names[state.continent].toUpperCase();
     document.getElementById('mapCoords').textContent = continentCoordinates(state.continent);
     document.getElementById('selectionLabel').textContent = 'ВЫБЕРИТЕ РЕГИОН';
     document.getElementById('mapHint').textContent = 'Наведите на выделенную страну, чтобы увидеть регион';
-    setIntro('02 / РЕГИОН','НАЧИНАЕМ ПУТЕШЕСТВИЕ',state.continent === 'europe' ? 'Европа.<br><em>Ближе к деталям.</em>' : 'Азия.<br><em>Ближе к деталям.</em>','Отметьте регион на карте или выберите его из списка.','ВЫБЕРИТЕ РЕГИОН');
-    animateViewBox(maps[state.continent],CONTINENT_VIEW[state.continent]);
+    setIntro('02 / РЕГИОН','НАЧИНАЕМ ПУТЕШЕСТВИЕ',names[state.continent]+'.<br><em>Ближе к деталям.</em>','Отметьте регион на карте или выберите его из списка.','ВЫБЕРИТЕ РЕГИОН');
+    animateViewBox(worldMap,CONTINENT_VIEW[state.continent]);
     renderList();
     updateMapClasses();
+    remember();
     return;
   }
   state.continent = null;
@@ -552,20 +657,22 @@ function goBack() {
   document.getElementById('mapHint').hidden = true;
   setIntro('01 / НАПРАВЛЕНИЕ','ОТКРОЙ СВОЙ МАРШРУТ','У каждого места<br><em>своя история.</em>','Начните с карты. Выберите континент, затем регион и страну, чтобы оказаться немного ближе к её миру.','ВЫБЕРИТЕ КОНТИНЕНТ НА КАРТЕ');
   updateMapClasses();
+  remember();
 }
 
 renderMaps();
+updateMapClasses();
 document.getElementById('metricContinents').textContent = String(Object.keys(REGIONS).length).padStart(2,'0');
 document.getElementById('metricRegions').textContent = String(Object.values(REGIONS).flat().length).padStart(2,'0');
 document.getElementById('metricCountries').textContent = String(new Set(Object.values(REGIONS).flatMap(regions => regions.flatMap(region => region.ids))).size).padStart(2,'0');
 document.querySelectorAll('[data-continent]').forEach(button => button.addEventListener('click',() => chooseContinent(button.dataset.continent)));
-worldMap.addEventListener('click',event => { if (!state.continent) chooseContinent(continentAt(event)); });
 document.getElementById('backButton').addEventListener('click',goBack);
 document.getElementById('homeButton').addEventListener('click',() => { if (!detail.hidden) closeDetail(); if (state.continent) { state.region = null; goBack(); } });
 document.getElementById('detailClose').addEventListener('click',closeDetail);
 document.getElementById('detailBackdrop').addEventListener('click',closeDetail);
 document.getElementById('nextCountry').addEventListener('click',() => { const ids = REGIONS[state.continent][state.region].ids; showCountry(ids[(ids.indexOf(state.country)+1)%ids.length]); });
 document.addEventListener('keydown',event => {
+  if (document.querySelector('#paper').open) return;
   if (event.key === 'Escape') { if (!detail.hidden) closeDetail(); else if (state.continent) goBack(); }
   if ((event.key === 'Enter' || event.key === ' ') && event.target.classList?.contains('country-path')) { event.preventDefault(); countryPathClick(event.target.dataset.id); }
   if ((event.key === 'Enter' || event.key === ' ') && event.target.classList?.contains('capital-marker')) { event.preventDefault(); event.target.dispatchEvent(new MouseEvent('click',{bubbles:true})); }

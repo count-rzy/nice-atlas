@@ -29,7 +29,7 @@
 /* The final zoom reveals capitals only after the camera has settled. */
 .capital-marker{opacity:0;pointer-events:none;cursor:pointer;transition:opacity .46s ease;transition-delay:0s}
 .geo-map.has-capitals .capital-marker.is-visible{opacity:1;pointer-events:auto;transition-delay:var(--marker-delay,0ms)}
-.capital-ring{fill:rgba(200,52,56,.14);stroke:var(--red);stroke-width:1.5;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;animation:capitalPulse 2.8s ease-out infinite}
+.capital-ring{fill:rgba(200,52,56,.14);stroke:var(--red);stroke-width:1.5;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;animation:capitalPulse 2.8s ease-out 1}
 .capital-dot{fill:var(--red);stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
 .capital-label-bg{fill:#fff;stroke:#d4d9d3;stroke-width:1;vector-effect:non-scaling-stroke;filter:drop-shadow(0 4px 9px rgba(40,54,46,.14));transition:fill .2s,stroke .2s}
 .capital-name{font-family:var(--font-sans);font-weight:700;letter-spacing:.025em;fill:var(--ink);transition:fill .2s}
@@ -96,7 +96,7 @@
 .selection-subline{font:700 9px/1.2 var(--font-sans);letter-spacing:.11em;text-transform:uppercase;color:#8b9690}
 .selection-meta{font-size:9px;font-weight:700;letter-spacing:.1em;color:#9ba59e}
 .selection-item:hover .selection-meta,.selection-item.is-active .selection-meta{color:var(--red)}
-.map-ambient::after{content:"";position:absolute;inset:-12%;pointer-events:none;background:radial-gradient(circle at 28% 56%,rgba(255,255,255,.45),transparent 35%);animation:ambientDrift 16s ease-in-out infinite alternate}
+.map-ambient::after{content:"";position:absolute;inset:-12%;pointer-events:none;background:radial-gradient(circle at 28% 56%,rgba(255,255,255,.45),transparent 35%);animation:ambientDrift 16s ease-in-out 1 alternate}
 .continent-select::before{content:"";position:absolute;left:0;top:0;width:0;height:2px;background:var(--red);transition:width .38s ease}
 .continent-select:hover::before,.continent-select:focus-visible::before{width:100%}
 @keyframes ambientDrift{from{transform:translate3d(-3%,0,0)}to{transform:translate3d(6%,-2%,0)}}
@@ -107,3 +107,27 @@
 .detail.is-closing .detail-backdrop{animation:fadeOut .3s ease both}
 @keyframes detailOut{to{opacity:0;transform:translateY(16px) scale(.985)}}
 @keyframes fadeOut{to{opacity:0}}
+
+.directions{position:absolute;inset:auto 3% 5%;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1vw}
+.directions .continent-select{position:relative;left:auto;bottom:auto;transform:none;min-width:0;padding:12px}
+.directions .continent-select:hover{transform:translateY(-4px)}
+.directions .continent-select-name{font-size:clamp(17px,2vw,32px)}
+.main[data-continent] .directions{display:none}
+.main .maps .geo-map,.main[data-continent] .maps .geo-map{left:0;width:100%}
+.main[data-step=continent] .maps{bottom:14%}
+.main[data-step=continent] .country-path{stroke-width:.65}
+.main[data-continent=america] .country-path{stroke-width:1}
+.main[data-continent=america] .selection-item{min-height:44px}
+@media(max-width:600px){
+.directions{grid-template-columns:1fr;gap:5px}
+.directions .continent-select{padding:8px 12px;grid-template-columns:1fr 1.6fr 20px}
+.directions .continent-select-name{grid-column:2;margin:0;font-size:20px}
+.directions .continent-select-arrow{grid-column:3}
+.main[data-step=continent] .maps{bottom:38%}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-delay:0s!important;transition-delay:0s!important}}
+@media(pointer:coarse){.selection-actions button,.detail-close{min-width:44px;min-height:44px}}
+@media(max-width:600px){.directions .continent-select{grid-template-columns:1fr 2.3fr 18px}}
+.intro-metrics span,.selection-count,.selection-meta,.selection-subline,.map-overlay-coords,.map-scale,.map-hint,.selection-foot,.detail-label{color:#505b55}
+@media(min-width:761px) and (max-width:1000px){.directions .continent-select{padding:7px;grid-template-columns:1fr 12px}.directions .continent-select-small{letter-spacing:.04em}}
+.detail-media>svg{position:absolute;inset:16% 10% auto;width:80%;height:43%;fill:#dae3d9}

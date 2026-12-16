@@ -1,0 +1,70 @@
+#paper{
+  --cream:#F2E9D3;--rust:#BC493D;--blue:#678A99;--green:#758368;--coal:#2D2D29;
+  width:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;
+  background:#404740;color:var(--coal);padding:0 3vw 3vw;overscroll-behavior:contain;
+  font:16px/1.4 Georgia,serif
+}
+body:has(#paper[open]){overflow:hidden}
+#paper nav,#sheet{max-width:1480px;margin:auto}
+#paper nav,.key{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#paper button,#directory{min-height:44px;background:none;border:0;color:inherit;cursor:pointer;font:600 14px Arial,sans-serif}
+#paper nav button{color:var(--cream)}
+#paper :focus-visible{outline:3px solid #00487b;outline-offset:2px}
+#paper nav :focus-visible{outline-color:white}
+#sheet{
+  padding:clamp(14px,2.5vw,45px);
+  background:radial-gradient(#51391112 .65px,transparent .85px) 0 0/4px 4px,var(--cream);
+  box-shadow:0 12px 24px #151a1577;transform-origin:center
+}
+.opening{animation:unfold .85s ease-out both}
+@keyframes unfold{
+  from{clip-path:inset(0 37%);transform:perspective(1300px) rotateX(12deg) rotateZ(-2deg);filter:brightness(.79)}
+  48%{clip-path:inset(0 20%);filter:brightness(.94)}
+  to{clip-path:inset(0);transform:none}
+}
+#paper header{border-block:4px double;text-align:center;padding:9px 0 14px;margin-bottom:20px}
+#paper strong,#paper b,#paper label{font:700 12px/1.4 'Courier New',monospace;letter-spacing:.12em}
+#paper header b{margin-left:3em;color:#94362c}
+#mast{font:1000 clamp(35px,6vw,98px)/1 Arial,sans-serif;letter-spacing:-.065em;color:#a83e33;margin:4px 0;text-shadow:1px 2px #69352a25}
+#paper header i{font-size:clamp(16px,1.6vw,24px)}
+.spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,25%);gap:2.5vw}
+.fold{position:relative;background:repeating-linear-gradient(90deg,#678A9920 0 1px,transparent 1px 5%),repeating-linear-gradient(#678A9920 0 1px,transparent 1px 7.7%);border:1px solid #81795d}
+.fold:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 49%,#49350b14 50%,#fff6 50.1%,transparent 51%),repeating-linear-gradient(90deg,transparent 0 23%,#4b391516 24.98%,#fff8 25%,transparent 26%,transparent 50%)}
+#states{display:block;width:100%;font:700 16px monospace;fill:var(--coal)}
+#land path{fill:#a9b297;stroke:#474c3b;stroke-width:1;cursor:pointer}
+#land path:nth-child(3n){fill:#c6bb98}
+#land path:nth-child(3n+1){fill:#a4bac0}
+#land.muted path{opacity:.52}
+#land path:hover,#land path:focus-visible{opacity:1;fill:#e2a15c;stroke-width:3}
+#land path[aria-pressed=true]{opacity:1;fill:var(--rust);stroke-width:2.2}
+#stars{fill:#272722;stroke:#fff8e6;stroke-width:2;paint-order:stroke}
+.key{border-bottom:1px solid;margin-bottom:9px}
+#paper button[aria-pressed=true],#resetPaper:hover{background:var(--coal);color:var(--cream)}
+#paper small{display:block;font:13px/1.4 Arial;color:#4d5144}
+#directory{display:block;width:100%;border:1px solid;padding:0 8px;margin-top:6px}
+.post{background:#fff9e8;padding:9px;margin:18px 0;box-shadow:1px 3px 8px #3b280e33;transform:rotate(-.6deg)}
+.post img{display:block;width:100%;height:clamp(80px,8vw,145px);object-fit:cover}
+#notes{padding:10px 6px}
+#notes strong{color:#953b31}
+#notes h3{font-size:25px;line-height:1;margin:8px 0}
+#notes p{margin:7px 0 0}
+#line{font:bold 14px/1.4 Arial}
+#roads{margin:6px 0 10px}
+#roads button{width:100%;text-align:left;border-block-start:1px solid #89846f;border-left:8px solid var(--accent);padding-left:10px}
+#roads button:after{content:'→';float:right}
+#roads button:hover{background:#fff7e2}
+@media(max-width:850px){
+  #paper{padding:0 2vw 2vw}
+  .spread{display:block}
+  #paper aside{margin-top:15px}
+  #paper header{margin-bottom:10px}
+  #paper nav button{font-size:12px;padding:3px}
+  #paper strong,#paper label,#paper b{font-size:10px;letter-spacing:.04em}
+  .key button{padding:4px}
+  .post img{height:90px}
+}
+@media(prefers-reduced-motion:reduce){.opening{animation:none}}
+#stateLabels{font:bold 14px Arial;fill:#2D2D29;paint-order:stroke;stroke:#F2E9D3;stroke-width:1.5}
+#states{scroll-margin-top:8px}
+#paper #roads button[aria-pressed=true]{background:var(--coal);color:white}
+@media(max-width:540px){#stateLabels{display:none}}

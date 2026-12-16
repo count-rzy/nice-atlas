@@ -4,11 +4,11 @@
 
 ### Мир начинается с выбора направления
 
-Интерактивное путешествие по Европе и Азии: от общей карты — к региону, стране, столице и её пейзажам.
+Интерактивное путешествие по Европе, Азии и Северной Америке: от общей карты — к региону, стране, столице и её пейзажам.
 
 **[Открыть атлас →](https://count-rzy.github.io/nice-atlas/)**
 
-**2 континента · 9 регионов · 39 стран**
+**3 континента · 12 регионов · 55 стран**
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![MIT](https://img.shields.io/badge/License-MIT-24292f?style=flat-square)
 
@@ -18,7 +18,7 @@
 
 ## English overview
 
-Nice Atlas is an interactive geography website covering Europe and Asia. Explore regions, select countries and discover their capitals, landscapes, flags and coats of arms. Built with HTML, CSS and JavaScript, it requires no build step or backend. [Explore the atlas](https://count-rzy.github.io/nice-atlas/).
+Nice Atlas is an interactive geography website covering Europe, Asia and North America. Explore regions, select countries and discover their capitals, landscapes, flags and coats of arms. Built with HTML, CSS and JavaScript, it requires no build step or backend. [Explore the atlas](https://count-rzy.github.io/nice-atlas/).
 
 ## Содержание
 
@@ -32,7 +32,7 @@ Nice Atlas is an interactive geography website covering Europe and Asia. Explore
 
 ## Как это работает
 
-**Континент → регион → страна.** Карта плавно приближается к выбранному месту. На последнем шаге появляются столицы; страна открывается по контуру, подписи столицы или в списке. В карточке — фотография, флаг, герб и короткий рассказ.
+**Континент → регион → страна.** Карта плавно приближается к выбранному месту. На последнем шаге появляются столицы; страна открывается по контуру, подписи столицы или в списке. В карточках Европы и Азии — фотография, флаг, герб и короткий рассказ.
 
 Сайт сделан на **HTML, CSS и JavaScript**. Для просмотра не нужны сборка, сервер или сторонние библиотеки: изображения и данные карты находятся в репозитории.
 
@@ -40,6 +40,7 @@ Nice Atlas is an interactive geography website covering Europe and Asia. Explore
 
 - **Европа:** Кавказ, Пиренейский полуостров, Центральная Европа, Славяне, Скандинавы, Балканы.
 - **Азия:** Восточная Азия (включая Тайвань), Арабы (включая Палестину), Юго-Восточная Азия. В последнем регионе есть Таиланд, Индонезия, Малайзия, Сингапур, Вьетнам и Филиппины.
+- **Северная Америка** объединяет 16 стран в трёх регионах. Выберите «Канада, США и Мексика» → «США», чтобы открыть [America on Paper](RETRO.md). Для остальных стран показаны контур, столица и краткая заметка.
 - **Карта:** единое полотно с границами стран, подсветкой маршрутов, плавным приближением и маркерами столиц.
 - **Интерфейс:** бело-красная палитра, анимированные переходы, компактная боковая панель и адаптация под небольшой экран. Уменьшение анимации поддерживается через системную настройку `prefers-reduced-motion`.
 
@@ -65,6 +66,11 @@ index.html          Страница и разметка карточки стр
 styles.css          Оформление, адаптивная сетка и анимации
 script.js           Маршруты, страны и взаимодействие с картой
 map-data.js         Подготовленные контуры стран для браузера
+america-data.js     Подготовленные штаты, столицы и дороги США
+retro.js, retro.css Интерактивный раздел США
+postcard.svg        Оригинальная иллюстрация
+geo/                Генератор штатов и маршрутов, лицензия us-atlas
+tests/browser.py    Проверки Playwright
 countries.geojson   Исходные геоданные
 make-map.py         Сборка map-data.js из геоданных
 photos/             Фотографии, флаги, гербы и сведения об авторах
