@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="styles.css">
   <script src="map-data.js" defer></script>
   <script defer src="america-data.js"></script>
-  <script defer src="heritage.js"></script>
   <script src="script.js" defer></script>
   <script defer src="retro.js"></script>
   <link rel="stylesheet" href="retro.css">
@@ -60,17 +59,19 @@
       </article>
     </div>
   </div>
-  <dialog id="historyPanel" aria-labelledby="historyTitle">
-    <form method="dialog"><button autofocus aria-label="Закрыть историческую справку">✕</button></form>
-    <img src="photos/gandzasar.jpg" loading="lazy" alt="Армянский монастырь Гандзасар">
-    <section>
-      <a href="https://commons.wikimedia.org/wiki/File:Gandzasar_monastery.jpg" target="_blank" rel="noopener">Гандзасар · Nungas · CC BY-SA 4.0 ↗</a>
-      <h2 id="historyTitle">Арцах (Нагорный Карабах)</h2>
-      <p>В горах Малого Кавказа сохранились памятники средневековой армянской культуры. Среди них — монастырь Гандзасар с церковью Святого Иоанна Крестителя.</p>
-      <p>В 1923 году в составе Азербайджанской ССР создали Нагорно-Карабахскую автономную область с преимущественно армянским населением. В ходе конфликта здесь возникла непризнанная республика. После наступления Азербайджана в сентябре 2023 года почти всё армянское население покинуло регион.</p>
-      <p>Нагорный Карабах международно признан частью Азербайджана и находится под его контролем.</p>
-      <small>Пунктир показывает Арцах по версии Natural Earth 5.1.2 (2022). Это исторический слой. Он не обозначает современную государственную границу или границу советской автономии.</small>
-    </section>
+  <dialog id="artsakhViewer" aria-labelledby="artsakhTitle">
+    <header class="artsakh-head"><div><p>ИСТОРИЧЕСКАЯ КАРТА · 1994–2020</p><h2 id="artsakhTitle">ԱՐՑԱԽ / АРЦАХ / ARTSAKH</h2></div><button id="artsakhClose" type="button" aria-label="Закрыть карту">✕</button></header>
+    <div class="artsakh-body">
+      <section class="artsakh-map" aria-label="Карта исторических административных делений Арцаха с территориями контроля и заявленными территориями">
+        <div class="artsakh-map-tools"><button id="artsakhZoomOut" aria-label="Уменьшить">−</button><button id="artsakhZoomIn" aria-label="Увеличить">+</button><button id="artsakhReset">Сбросить вид</button><span>Можно перемещать карту мышью или касанием</span></div>
+        <div class="artsakh-map-viewport" id="artsakhViewport" tabindex="0" aria-label="Область просмотра исторической карты. Используйте кнопки масштаба и клавиши стрелок для перемещения.">
+          <img id="artsakhMap" src="photos/artsakh-administrative-divisions-1994-2020.svg" alt="Иллюстрированная карта Республики Арцах за 1994–2020 годы с крупным историческим территориальным охватом, включая прилегающие районы, и отдельно обозначенными заявленными территориями." draggable="false">
+        </div>
+        <div class="artsakh-legend"><span><i class="controlled"></i>Контроль и управление · 1994–2020</span><span><i class="claimed"></i>Заявленные, но не контролировавшиеся территории</span><span><i class="recognized"></i>Международно признанные границы государств не изменяются</span></div>
+        <a class="artsakh-credit" href="https://commons.wikimedia.org/wiki/File:Administrative_divisions_of_the_Republic_of_Artsakh_1994-2020.svg" target="_blank" rel="noopener">Карта: Spesh531 · CC BY-SA 4.0 · Wikimedia Commons ↗</a>
+      </section>
+      <aside class="artsakh-context"><p class="artsakh-kicker">ГЕОГРАФИЯ И ИСТОРИЯ</p><h3>Территория и управление</h3><p>Эта иллюстрированная административная карта показывает территориальный охват, представленный источником за 1994–2020 годы. Она включает области за пределами бывшей Нагорно-Карабахской автономной области и отдельно отмечает заявленные территории.</p><p>Окраска и подписи воспроизводят содержание авторской карты. Это не геопривязанная GIS-геометрия и не точный цифровой контур линии контроля.</p><p>Нагорный Карабах международно признан частью Азербайджана. Азербайджан установил контроль над регионом в сентябре 2023 года. Историческая карта не описывает современное управление.</p><a class="artsakh-photo-credit" href="https://commons.wikimedia.org/wiki/File:Gandzasar_monastery.jpg" target="_blank" rel="noopener"><img src="photos/gandzasar.jpg" loading="lazy" alt="Монастырь Гандзасар"><span>Гандзасар · Nungas · CC BY-SA 4.0 ↗</span></a></aside>
+    </div>
   </dialog>
   <dialog id="paper" aria-labelledby="mast">
     <nav>

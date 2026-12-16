@@ -87,3 +87,5 @@ Coat of arms :Lokal_Profil and Myriam Thyes; лицензия: Public domain.
 - **tt.png** — [Flag of Trinidad and Tobago.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Trinidad_and_Tobago.svg); автор: See File history, below, for details.; лицензия: Public domain.
 
 - **gandzasar.jpg** — [Gandzasar monastery](https://commons.wikimedia.org/wiki/File:Gandzasar_monastery.jpg), Nungas, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Миниатюра Commons, 1280 пикселей по ширине.
+
+- **artsakh-administrative-divisions-1994-2020.svg** — [Administrative divisions of the Republic of Artsakh 1994–2020](https://commons.wikimedia.org/wiki/File:Administrative_divisions_of_the_Republic_of_Artsakh_1994-2020.svg); автор: Spesh531; лицензия: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). SVG встроен как изображение. Изменения в его содержимом не вносились.

@@ -402,17 +402,6 @@ function renderMaps() {
       fragment.append(path);
     });
     svg.append(fragment);
-    const outline=document.createElementNS(svg.namespaceURI,'path');
-    outline.id='artsakh';
-    outline.setAttribute('d',geometryPath(HERITAGE));
-    outline.setAttribute('role','button');
-    outline.setAttribute('tabindex','0');
-    outline.setAttribute('aria-label','Арцах (Нагорный Карабах), исторический контур');
-    outline.onclick=openHistory;
-    outline.onkeydown=event=>{
-      if(['Enter',' '].includes(event.key)){event.preventDefault();openHistory()}
-    };
-    svg.append(outline);
     const capitalLayer = document.createElementNS('http://www.w3.org/2000/svg','g');
     capitalLayer.setAttribute('class','capital-layer');
     const ids = Object.values(REGIONS).flatMap(regions => regions.flatMap(region => region.ids));
@@ -456,17 +445,31 @@ function updateMapClasses() {
     marker.classList.toggle('is-emphasized',state.hoverCountry === marker.dataset.id || state.country === marker.dataset.id);
   });
 }
-const historyPanel=document.getElementById('historyPanel');
+const artsakhViewer=document.getElementById('artsakhViewer');
 const heritageLabel=document.getElementById('heritageLabel');
 heritageLabel.onclick=openHistory;
 function openHistory(){
-  historyPanel.showModal();
-  historyPanel.scrollTop=0;
+  resetArtsakhView();
+  artsakhViewer.showModal();
   remember();
 }
-historyPanel.onclose=()=>{
-  if(history.state?.heritage && !historyPanel.open) history.back();
+artsakhViewer.onclose=()=>{
+  if(!restoring && history.state?.heritage && !artsakhViewer.open) history.back();
 };
+const artsakhImage=document.getElementById('artsakhMap');
+let artsakhZoom=1,artsakhX=0,artsakhY=0,artsakhPointer=null;
+function updateArtsakhView(){artsakhImage.style.transform=`translate(${artsakhX}px,${artsakhY}px) scale(${artsakhZoom})`}
+function resetArtsakhView(){artsakhZoom=1;artsakhX=0;artsakhY=0;updateArtsakhView()}
+document.getElementById('artsakhZoomIn').onclick=()=>{artsakhZoom=Math.min(3,artsakhZoom*1.25);updateArtsakhView()};
+document.getElementById('artsakhZoomOut').onclick=()=>{artsakhZoom=Math.max(1,artsakhZoom/1.25);if(artsakhZoom===1){artsakhX=0;artsakhY=0}updateArtsakhView()};
+document.getElementById('artsakhReset').onclick=resetArtsakhView;
+document.getElementById('artsakhClose').onclick=()=>artsakhViewer.close();
+const artsakhViewport=document.getElementById('artsakhViewport');
+artsakhViewport.onpointerdown=event=>{if(event.target.closest('button'))return;artsakhPointer=[event.pointerId,event.clientX,event.clientY,artsakhX,artsakhY];artsakhViewport.setPointerCapture(event.pointerId)};
+artsakhViewport.onpointermove=event=>{if(!artsakhPointer||event.pointerId!==artsakhPointer[0])return;artsakhX=artsakhPointer[3]+event.clientX-artsakhPointer[1];artsakhY=artsakhPointer[4]+event.clientY-artsakhPointer[2];updateArtsakhView()};
+artsakhViewport.onpointerup=()=>artsakhPointer=null;
+artsakhViewport.onpointercancel=()=>artsakhPointer=null;
+artsakhViewport.onkeydown=event=>{const step=event.shiftKey?60:25;const moves={ArrowLeft:[step,0],ArrowRight:[-step,0],ArrowUp:[0,step],ArrowDown:[0,-step]};if(moves[event.key]){event.preventDefault();artsakhX+=moves[event.key][0];artsakhY+=moves[event.key][1];updateArtsakhView()}};
 function renderList() {
   selectionList.replaceChildren();
   window.scrollTo({top:0,behavior:"instant"});
@@ -753,7 +756,7 @@ document.getElementById('detailClose').addEventListener('click',closeDetail);
 document.getElementById('detailBackdrop').addEventListener('click',closeDetail);
 document.getElementById('nextCountry').addEventListener('click',() => { const ids = REGIONS[state.continent][state.region].ids; showCountry(ids[(ids.indexOf(state.country)+1)%ids.length]); });
 document.addEventListener('keydown',event => {
-  if (historyPanel.open || document.querySelector('#paper').open) return;
+  if (artsakhViewer.open || document.querySelector('#paper').open) return;
   if (event.key === 'Tab' && !detail.hidden) {
     const controls = [...detail.querySelectorAll('button, a[href]')].filter(node => !node.hidden && node.getClientRects().length);
     const first = controls[0];

@@ -17,7 +17,7 @@ const colors=['#BC493D','#325e73','#425635'];
 let restoring=false;
 let choice='';
 function remember(){
-  if (!restoring) history.pushState({continent:state.continent,region:state.region,country:state.country,heritage:historyPanel.open,paper:paper.open,choice},'');
+  if (!restoring) history.pushState({continent:state.continent,region:state.region,country:state.country,heritage:artsakhViewer.open,paper:paper.open,choice},'');
 }
 function draw(tag,attrs,parent=el('ink'),label=''){
   const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
@@ -173,7 +173,7 @@ paper.oncancel=e=>{
 window.onpopstate=({state:s})=>{
   restoring=true;
   try{
-    if(historyPanel.open) historyPanel.close();
+    if(artsakhViewer.open) artsakhViewer.close();
     if(s?.paper && paper.open){selectPaper(s.choice);return}
     if(paper.open) exitPaper();
     if(!detail.hidden) closeDetail(true);

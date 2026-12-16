@@ -273,9 +273,6 @@
   .media-kicker { padding-right: 44px; }
 }
 
-#artsakh { display:none; fill:#72244522; stroke:#702741; stroke-dasharray:4 3; stroke-width:2; vector-effect:non-scaling-stroke; cursor:pointer; }
-.caucasus.has-capitals #artsakh { display:block; }
-#artsakh:hover, #artsakh:focus-visible { fill:#72244577; stroke-width:3; }
 .heritage-link, #heritageLabel {
   color:#702741;
   cursor:pointer;
@@ -288,15 +285,34 @@
 #heritageLabel { grid-area:3/1/4/-1; justify-self:center; padding:6px; }
 #heritageLabel::before { content:''; display:inline-block; width:24px; border-top:2px dashed; vertical-align:middle; margin-right:8px; }
 .map-area:has(#heritageLabel:not([hidden])) :is(.map-scale,.map-hint) { display:none; }
-body:has(#historyPanel[open]) { overflow:hidden; }
-#historyPanel { width:min(570px,94vw); max-height:92dvh; padding:0; border:0; color:var(--ink); }
-#historyPanel::backdrop { background:#15201dbb; }
-#historyPanel form { position:sticky; top:0; height:0; text-align:right; }
-#historyPanel button { width:44px; height:44px; background:var(--ink); color:white; border:0; cursor:pointer; }
-#historyPanel img { width:100%; height:clamp(145px,32dvh,300px); object-fit:cover; }
-#historyPanel section { padding:20px 6%; line-height:1.55; }
-#historyPanel h2 { font:normal 32px/1.1 var(--font-serif); margin:16px 0; }
-#historyPanel a { color:var(--red-dark); font-size:12px; }
+body:has(#artsakhViewer[open]) { overflow:hidden; }
+#artsakhViewer { width:min(1280px,96vw);height:min(900px,94dvh);max-width:none;max-height:none;padding:0;border:0;color:var(--ink);overflow:hidden }
+#artsakhViewer::backdrop { background:#15201dbb;backdrop-filter:blur(5px) }
+.artsakh-head { min-height:92px;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;background:#f7f6f3 }
+.artsakh-head p,.artsakh-kicker { margin:0;color:#9a3641;font-size:10px;font-weight:700;letter-spacing:.16em }
+.artsakh-head h2 { margin:5px 0 0;font:normal clamp(22px,3vw,38px)/1 var(--font-serif);letter-spacing:.02em }
+.artsakh-head button { width:44px;height:44px;border:0;background:#202b29;color:white;cursor:pointer }
+.artsakh-body { height:calc(100% - 92px);min-height:0;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(250px,.75fr) }
+.artsakh-map { min-width:0;min-height:0;display:flex;flex-direction:column;background:#ede9df }
+.artsakh-map-tools { min-height:52px;display:flex;align-items:center;gap:8px;padding:6px 12px;background:#f7f6f3 }
+.artsakh-map-tools button { min-width:44px;min-height:40px;border:1px solid #d6d0c6;background:white;color:#312e29;cursor:pointer }
+.artsakh-map-tools span { margin-left:auto;font-size:11px;color:#666158 }
+.artsakh-map-viewport { flex:1;min-height:120px;overflow:hidden;touch-action:none;cursor:grab;outline-offset:-3px }
+.artsakh-map-viewport:active { cursor:grabbing }
+.artsakh-map-viewport img { display:block;width:100%;height:100%;object-fit:contain;transform-origin:center;user-select:none;will-change:transform }
+.artsakh-legend { padding:12px 14px;display:grid;gap:7px;background:#f7f6f3;font:12px/1.35 var(--font-sans) }
+.artsakh-legend span { display:flex;gap:9px;align-items:center;min-width:0;overflow-wrap:anywhere }
+.artsakh-legend i { flex:0 0 24px;height:12px;border:1px solid #554c42 }
+.artsakh-legend .controlled { background:#a88572 }
+.artsakh-legend .claimed { background:repeating-linear-gradient(135deg,#f2ede4 0 4px,#756a7b 4px 6px) }
+.artsakh-legend .recognized { height:0;border:0;border-top:2px solid #344a50 }
+.artsakh-credit { padding:0 14px 12px;background:#f7f6f3;font-size:11px;color:#70464c }
+.artsakh-context { min-width:0;overflow-y:auto;padding:24px clamp(16px,2.4vw,34px);background:#fff;font:15px/1.6 var(--font-sans) }
+.artsakh-context h3 { margin:12px 0;font:normal 25px/1.1 var(--font-serif) }
+.artsakh-context p { margin:12px 0 }
+.artsakh-photo-credit { display:grid;gap:7px;margin-top:18px;color:#7d3038;font-size:12px }
+.artsakh-photo-credit img { width:100%;height:140px;object-fit:cover }
+@media(max-width:760px) { #artsakhViewer { height:96dvh;width:98vw }.artsakh-head { padding:12px 14px;gap:8px }.artsakh-head h2 { max-width:calc(100vw - 86px);font-size:clamp(19px,5vw,28px);overflow-wrap:anywhere }.artsakh-body { grid-template-columns:1fr;grid-template-rows:minmax(360px,1fr) auto }.artsakh-context { max-height:32dvh;padding:14px 18px;font-size:13px }.artsakh-photo-credit img { height:85px }.artsakh-map-tools span { display:none }.artsakh-legend { font-size:11px } }
 
 @media (prefers-reduced-motion:no-preference) {
   .main[data-step=continent] .maps { animation: copyIn .72s both; }

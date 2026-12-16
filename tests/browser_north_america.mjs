@@ -160,11 +160,31 @@ try {
       }
     }
     await evaluate("chooseContinent('europe');chooseRegion(0);document.querySelector('.heritage-link').click()");
-    if(!await evaluate("historyPanel.open && historyPanel.contains(document.activeElement)")) throw Error('History focus');
+    if(!await evaluate("artsakhViewer.open && artsakhViewer.contains(document.activeElement) && artsakhMap.complete")) throw Error('Historical map viewer or focus');
+    await evaluate("artsakhZoomIn.click();artsakhViewport.focus();artsakhViewport.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}))");
+    if(!await evaluate("artsakhZoom>1 && artsakhX<0")) throw Error('Zoom or keyboard pan failed');
+    await evaluate("artsakhReset.click()");
+    if(process.env.SHOWCASE_SCREENSHOTS){await send('Page.captureScreenshot',{format:'png'}).then(x=>writeFile('tests/screenshots/artsakh-viewer.png',Buffer.from(x.data,'base64')))}
     for(const method of ['back','forward','back']){
       await evaluate(`new Promise(resolve=>{addEventListener('popstate',()=>resolve(true),{once:true});history.${method}()})`);
-      if(await evaluate('historyPanel.open')!==(method==='forward')) throw Error('History restoration');
+      if(await evaluate('artsakhViewer.open')!==(method==='forward')) throw Error('History restoration');
     }
+    await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+    await evaluate("artsakhViewer.showModal();resetArtsakhView()");
+    const mapLoaded=await evaluate("Promise.race([artsakhMap.decode().then(()=>true),new Promise(resolve=>setTimeout(()=>resolve(false),10000))])");
+    if(!mapLoaded)throw Error('Local Artsakh SVG did not decode');
+    if(process.env.SHOWCASE_SCREENSHOTS){const shot=await send('Page.captureScreenshot',{format:'png'});await writeFile('tests/screenshots/artsakh-viewer-desktop.png',Buffer.from(shot.data,'base64'))}
+    await evaluate('artsakhZoom=1.5;updateArtsakhView()');
+    const point=await evaluate("(()=>{const r=artsakhViewport.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}})()");
+    await send('Input.dispatchMouseEvent',{type:'mousePressed',x:point.x,y:point.y,button:'left',buttons:1});
+    await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:point.x+35,y:point.y+24,button:'left',buttons:1});
+    await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:point.x+35,y:point.y+24,button:'left',buttons:0});
+    if(!await evaluate('artsakhX!==0&&artsakhY!==0'))throw Error('Pointer pan did not move map');
+    await evaluate("artsakhZoomIn.click();artsakhViewport.focus();artsakhViewport.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));artsakhReset.click()");
+    if(!await evaluate("artsakhZoom===1&&artsakhX===0&&artsakhY===0"))throw Error('Viewer reset');
+    await evaluate("artsakhViewer.close();artsakhViewer.showModal()");
+    if(process.env.SHOWCASE_SCREENSHOTS){await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await evaluate("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))");await evaluate('artsakhMap.decode()');const mobileLoaded=await evaluate('artsakhMap.complete&&artsakhMap.naturalWidth>0');if(!mobileLoaded)throw Error('Mobile SVG map missing');const shot=await send('Page.captureScreenshot',{format:'png'});await writeFile('tests/screenshots/artsakh-viewer-mobile.png',Buffer.from(shot.data,'base64'))}
+    await evaluate('artsakhViewer.close()');
     await evaluate('state.region=null;goBack()');
   }
   const codes=await evaluate(`Object.values(REGIONS).flatMap(groups=>groups.flatMap(region=>region.ids))`);
