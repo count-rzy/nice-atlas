@@ -628,6 +628,7 @@ function showCountry(id) {
   coat.onload = () => { if (state.country === id) coatFallback.hidden = true; };
   app.inert = true;
   detail.hidden = false;
+  for (const pane of detail.querySelectorAll('.detail-card, .detail-content, .detail-media')) pane.scrollTop = 0;
   detail.classList.remove('is-refreshing');
   if (wasOpen) { void detail.offsetWidth; detail.classList.add('is-refreshing'); }
   document.body.style.overflow = 'hidden';
@@ -701,6 +702,13 @@ document.getElementById('detailBackdrop').addEventListener('click',closeDetail);
 document.getElementById('nextCountry').addEventListener('click',() => { const ids = REGIONS[state.continent][state.region].ids; showCountry(ids[(ids.indexOf(state.country)+1)%ids.length]); });
 document.addEventListener('keydown',event => {
   if (document.querySelector('#paper').open) return;
+  if (event.key === 'Tab' && !detail.hidden) {
+    const controls = [...detail.querySelectorAll('button, a[href]')].filter(node => !node.hidden && node.getClientRects().length);
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  }
   if (event.key === 'Escape') { if (!detail.hidden) closeDetail(); else if (state.continent) goBack(); }
   if ((event.key === 'Enter' || event.key === ' ') && event.target.classList?.contains('country-path')) { event.preventDefault(); countryPathClick(event.target.dataset.id); }
   if ((event.key === 'Enter' || event.key === ' ') && event.target.classList?.contains('capital-marker')) { event.preventDefault(); event.target.dispatchEvent(new MouseEvent('click',{bubbles:true})); }

@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile, mkdir } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -51,6 +51,73 @@ try {
     if(!ready) await new Promise(resolve=>setTimeout(resolve,100));
   }
   if(!ready) throw new Error('Atlas scripts did not finish loading in Edge');
+  if (process.env.ATLAS_VIEWPORT_MATRIX) {
+    await mkdir('tests/screenshots', {recursive:true});
+    const sizes=[[1365,600],[1365,768],[1440,900],[1920,1080],[768,1024],[390,844],[360,740]];
+    let checked=0;
+    for(const [physicalWidth,physicalHeight] of sizes) for(const zoom of [.8,1,1.1,1.25,1.5,2]) {
+      if(process.env.ATLAS_MATRIX_START && sizes.indexOf(sizes.find(size=>size[0]===physicalWidth&&size[1]===physicalHeight))*6+[.8,1,1.1,1.25,1.5,2].indexOf(zoom)<Number(process.env.ATLAS_MATRIX_START)) continue;
+      const width=Math.round(physicalWidth/zoom),height=Math.round(physicalHeight/zoom);
+      await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:zoom,mobile:false});
+      await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+      const result=await evaluate(`(async()=>{
+        closeDetail(true);if(paper.open) paper.close();
+        const assert=(ok,message)=>{if(!ok)throw Error(message)};
+        const fits=()=>assert(document.documentElement.scrollWidth<=innerWidth+1,'page horizontal overflow');
+        state.continent=null;state.region=null;goBack();fits();
+        for(const continent of ['europe','asia','america']){
+          chooseContinent(continent);fits();
+          for(let r=0;r<REGIONS[continent].length;r++){
+            chooseRegion(r);fits();
+            const heading=document.querySelector('.intro-content').getBoundingClientRect();
+            const list=selection.getBoundingClientRect();
+            assert(list.top>=heading.bottom-1,'selection overlaps heading');
+            for(const id of REGIONS[continent][r].ids){
+              if(!['MEX','DOM','TTO','GEO','ARM','JPN'].includes(id))continue;
+              showCountry(id);
+              await Promise.all([detailFlag,detailCoat].map(img=>img.decode()));
+              await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+              const card=detail.querySelector('.detail-card');
+              assert(card.scrollWidth<=card.clientWidth+1,'card horizontal overflow '+id);
+              const content=detail.querySelector('.detail-content');
+              content.scrollTop=content.scrollHeight;
+              card.scrollTop=card.scrollHeight;
+              const next=nextCountry.getBoundingClientRect();
+              assert(next.bottom<=innerHeight+1&&next.top>=0,'next button unreachable '+id+' '+JSON.stringify({top:next.top,bottom:next.bottom,height:innerHeight,scroll:card.scrollTop,max:card.scrollHeight,client:card.clientHeight}));
+              const close=detailClose.getBoundingClientRect();
+              assert(close.top>=0&&close.bottom<=innerHeight,'close inaccessible '+id);
+              closeDetail(true);
+            }
+          }
+        }
+        state.continent='america';state.region=0;renderList();showCountry('MEX');
+        detailFact.textContent+=' '.repeat(1)+detailFact.textContent.repeat(10);
+        const content=detail.querySelector('.detail-content'),card=detail.querySelector('.detail-card');
+        content.scrollTop=content.scrollHeight;card.scrollTop=card.scrollHeight;
+        assert(nextCountry.getBoundingClientRect().bottom<=innerHeight+1,'long text next inaccessible');
+        closeDetail(true);showCountry('USA');
+        assert(paper.open,'paper did not open');
+        for(const code of codes){directory.value=code;directory.dispatchEvent(new Event('change'));}
+        for(const button of document.querySelectorAll('#roads button'))button.click();
+        paper.scrollTop=paper.scrollHeight;
+        assert(paper.scrollWidth<=paper.clientWidth+1,'paper overflow');
+        const exit=document.querySelector('#exitPaper').getBoundingClientRect();
+        assert(exit.top>=0&&exit.bottom<=innerHeight,'paper exit inaccessible');
+        document.querySelector('#exitPaper').click();
+        state.continent='america';state.region=0;renderList();showCountry('MEX');
+        await new Promise(resolve=>setTimeout(resolve,50));
+        return 'PASS';
+      })()`);
+      if(physicalWidth===1365&&physicalHeight===600&&[1,1.25].includes(zoom)) {
+        const screenshot=await send('Page.captureScreenshot',{format:'png'});
+        await writeFile(`tests/screenshots/mexico-1365x600-${zoom*100}-equivalent.png`,Buffer.from(screenshot.data,'base64'));
+      }
+      await evaluate('closeDetail(true)');
+      console.log(`${physicalWidth}x${physicalHeight} @ ${zoom*100}% CSS viewport equivalent: ${result}`);
+      checked++;
+    }
+    console.log(`Viewport matrix: ${checked} configurations PASS (CSS viewport equivalents, not native browser zoom)`);
+  }
   const codes=await evaluate(`Object.values(REGIONS).flatMap(groups=>groups.flatMap(region=>region.ids))`);
   const north=await evaluate(`REGIONS.america.flatMap(region=>region.ids)`);
   if(north.length!==16) throw new Error(`Expected 16 North American countries, found ${north.length}`);
@@ -104,6 +171,13 @@ try {
     if(!card.name||!card.photo||!card.capital||!card.flag||!card.coat) regressions.push(card);
   }
   if(regressions.length) throw new Error(`Europe/Asia regression cards incomplete: ${JSON.stringify(regressions)}`);
+  await evaluate('detailClose.focus()');
+  await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',modifiers:8});
+  await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',modifiers:8});
+  if(!await evaluate('document.activeElement===nextCountry')) throw new Error('Shift+Tab escaped modal');
+  await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab'});
+  await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab'});
+  if(!await evaluate('document.activeElement===detailClose')) throw new Error('Tab escaped modal');
   if(errors.length) throw new Error(`Browser reported console/network errors: ${JSON.stringify(errors)}`);
   console.log(JSON.stringify({northAmerica:output,regressionCountries:codes.length-north.length,consoleAndNetworkErrors:errors.length},null,2));
 } finally {

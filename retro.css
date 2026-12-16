@@ -68,3 +68,21 @@ body:has(#paper[open]){overflow:hidden}
 #states{scroll-margin-top:8px}
 #paper #roads button[aria-pressed=true]{background:var(--coal);color:white}
 @media(max-width:540px){#stateLabels{display:none}}
+
+/* Keep exit/navigation available while the paper itself scrolls. */
+#paper { overflow-y: auto; overflow-x: hidden; }
+#paper nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #404740;
+}
+#paper aside, #notes, #roads { min-width: 0; overflow-wrap: anywhere; }
+#roads button { white-space: normal; padding-block: 10px; }
+#paper header, #paper nav button, #mast { overflow-wrap: anywhere; min-width: 0; }
+#directory { min-width: 0; max-width: 100%; }
+@media (max-width: 400px) {
+  #paper header b { display: block; margin-left: 0; }
+  #paper nav { gap: 4px; }
+  #paper nav button { flex: 1 1 auto; }
+}
