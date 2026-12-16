@@ -59,7 +59,23 @@ const COUNTRIES = {
   MYS: { name: 'Малайзия', photo: 'malaysia.jpg', summary: 'Тропические леса и горные плато.', fact: 'На полуострове и острове Борнео соседствуют мегаполисы, чайные холмы, дождевые леса и морское побережье.' },
   SGP: { name: 'Сингапур', photo: 'singapore.jpg', summary: 'Сады и городские огни у экватора.', fact: 'На небольшом острове рядом существуют зелёные парки, исторические кварталы, современная архитектура и оживлённая гавань.' },
   VNM: { name: 'Вьетнам', photo: 'vietnam.jpg', summary: 'Известняковые острова и рисовые долины.', fact: 'От северной бухты Халонг до южной дельты Меконга Вьетнам раскрывается через воду, горы и живые города.' },
-  PHL: { name: 'Филиппины', photo: 'philippines.jpg', summary: 'Бирюзовые бухты и тысячи островов.', fact: 'Палаван, вулканические ландшафты и оживлённая Манила показывают островную страну с очень разным характером.' }
+  PHL: { name: 'Филиппины', photo: 'philippines.jpg', summary: 'Бирюзовые бухты и тысячи островов.', fact: 'Палаван, вулканические ландшафты и оживлённая Манила показывают островную страну с очень разным характером.' },
+  CAN: { name: 'Канада', photo: 'canada.jpg', capital: 'Оттава', summary: 'Северные леса и озёра тянутся от Атлантики до Тихого океана.', fact: 'Канада омывается Атлантическим, Тихим и Северным Ледовитым океанами. В её крупных городах, от Монреаля до Ванкувера, соседствуют разные языковые и культурные традиции.' },
+  USA: { name: 'Соединённые Штаты Америки', photo: 'united-states.jpg', capital: 'Вашингтон', summary: 'От арктических берегов Аляски до тропических островов Гавайев.', fact: 'Территория США включает горные цепи, пустыни, Великие равнины и два океанских побережья. Вашингтон расположен на реке Потомак; отдельное путешествие America on Paper остаётся посвящено дорожному атласу страны.', emblemLabel: 'ГОСУДАРСТВЕННАЯ ПЕЧАТЬ' },
+  MEX: { name: 'Мексика', photo: 'mexico.jpg', capital: 'Мехико', summary: 'Высокие плато соединяют вулканические вершины с двумя морскими побережьями.', fact: 'Мексика выходит к Тихому океану и Мексиканскому заливу, а её центральное плато окружено горными хребтами. В Мехико сохранились следы столицы ацтеков Теночтитлана рядом с архитектурой колониального и современного города.' },
+  BLZ: { name: 'Белиз', photo: 'belize.jpg', capital: 'Бельмопан', summary: 'Коралловые рифы и тропические леса встречаются у карибского берега.', fact: 'У побережья Белиза расположен Белизский барьерный риф — часть Мезоамериканской рифовой системы. Внутри страны леса и реки соседствуют с археологическими памятниками майя, включая Караколь и Алтун-Ха.' },
+  GTM: { name: 'Гватемала', photo: 'guatemala.jpg', capital: 'Гватемала', summary: 'Вулканические вершины поднимаются над высокогорными городами и лесами Петена.', fact: 'На севере Гватемалы находится Тикаль — один из крупнейших археологических комплексов цивилизации майя. Озеро Атитлан лежит в вулканической котловине, а столица расположена в горной долине на юге страны.' },
+  SLV: { name: 'Сальвадор', photo: 'el-salvador.jpg', capital: 'Сан-Сальвадор', summary: 'Вулканическая гряда спускается от высокогорий к тихоокеанскому берегу.', fact: 'Сальвадор — самая маленькая по площади страна Центральной Америки и единственная в регионе без карибского побережья. Вулкан Санта-Ана возвышается над озером Коатепеке, а столица находится у подножия вулкана Сан-Сальвадор.' },
+  HND: { name: 'Гондурас', photo: 'honduras.jpg', capital: 'Тегусигальпа', summary: 'Горные хребты и леса выходят к Карибскому морю и заливу Фонсека.', fact: 'Большая часть Гондураса покрыта горами; на карибском побережье лежат острова Ислас-де-ла-Баия и коралловые рифы. Руины Копана на западе страны сохраняют резные стелы и площади древнего города майя.' },
+  NIC: { name: 'Никарагуа', photo: 'nicaragua.jpg', capital: 'Манагуа', summary: 'Большие озёра и вулканы задают ритм самой крупной стране Центральной Америки.', fact: 'Озеро Никарагуа — крупнейшее пресноводное озеро Центральной Америки; в нём находится вулканический остров Ометепе. Тихоокеанская низменность страны отмечена вулканами, тогда как восток выходит к Карибскому морю.' },
+  CRI: { name: 'Коста-Рика', photo: 'costa-rica.jpg', capital: 'Сан-Хосе', summary: 'Вулканические хребты разделяют два берега и густые тропические леса.', fact: 'Коста-Рика омывается Тихим океаном и Карибским морем; на её территории находятся действующие вулканы и облачные леса. Национальный парк Корковадо защищает значительную часть тропических лесов полуострова Оса.' },
+  PAN: { name: 'Панама', photo: 'panama.jpg', capital: 'Панама', summary: 'Узкий перешеек связывает два океана сквозь горы и тропические леса.', fact: 'Панамский канал соединяет Карибское море с Тихим океаном и пересекает водораздел континентального перешейка. Столица Панама соседствует с историческим районом Каско-Вьехо и тропическим национальным парком Метрополитано.' },
+  BHS: { name: 'Багамы', photo: 'bahamas.jpg', capital: 'Нассау', summary: 'Низкие коралловые острова рассыпаны по прозрачным водам Атлантики.', fact: 'Багамы — архипелаг из сотен островов и тысяч мелких рифов к юго-востоку от Флориды. Нассау расположен на острове Нью-Провиденс, а самая высокая точка страны на острове Кэт достигает всего около 63 метров.' },
+  CUB: { name: 'Куба', photo: 'cuba.jpg', capital: 'Гавана', summary: 'Длинный остров протянулся между Мексиканским заливом и Карибским морем.', fact: 'Куба — крупнейший остров Карибского моря; её береговая линия включает заливы, рифы и множество небольших островов. Старая Гавана и её укрепления входят в список Всемирного наследия ЮНЕСКО.' },
+  JAM: { name: 'Ямайка', photo: 'jamaica.jpg', capital: 'Кингстон', summary: 'Зелёные Голубые горы поднимаются над южными бухтами острова.', fact: 'Ямайка лежит к югу от Кубы; её центральный горный хребет включает Голубые горы высотой более 2 000 метров. Столица Кингстон расположена у одноимённой гавани на юго-восточном побережье.' },
+  HTI: { name: 'Гаити', photo: 'haiti.jpg', capital: 'Порт-о-Пренс', summary: 'Горные полуострова обрамляют заливы и равнины западной части Эспаньолы.', fact: 'Гаити занимает западную часть острова Эспаньола, а Доминиканская Республика — восточную. Цитадель Лаферьер и дворец Сан-Суси связаны с историей первой независимой республики Латинской Америки.' },
+  DOM: { name: 'Доминиканская Республика', photo: 'dominican-republic.jpg', capital: 'Санто-Доминго', summary: 'Горные хребты, сухие долины и тропические берега занимают восток Эспаньолы.', fact: 'В Доминиканской Республике находится Пико-Дуарте — высочайшая вершина Карибского региона. Санто-Доминго основан в конце XV века; его колониальный район включает старейшие европейские постройки Америки.' },
+  TTO: { name: 'Тринидад и Тобаго', photo: 'trinidad-and-tobago.jpg', capital: 'Порт-оф-Спейн', summary: 'Два острова у края Карибского моря хранят мангровые лагуны и горные леса.', fact: 'Тринидад лежит у северо-восточного побережья Венесуэлы, а меньший остров Тобаго расположен севернее. В заливе Пария находится столица Порт-оф-Спейн; на Тринидаде сохранились леса хребта Нортерн-Рейндж и мангровые болота Карони.' }
 };
 
 const PHOTO_SOURCE = {
@@ -101,9 +117,18 @@ const PHOTO_SOURCE = {
   MYS: 'Cameron Bharat Tea Plantation, Cameron Highlands, Malaysia, 20250829 1432 4034.jpg',
   SGP: 'Gardens by the Bay, Marina Bay, Singapur, 2023-08-19, DD 14-16 HDR.jpg',
   VNM: 'Hạ Long Bay Panorama, Vietnam.jpg',
-  PHL: 'El Nido Bay, Island lagoon, Tropical lagoon, Palawan, Philippines.jpg'
+  PHL: 'El Nido Bay, Island lagoon, Tropical lagoon, Palawan, Philippines.jpg',
+  CAN: 'Moraine Lake.jpg', USA: 'Grand canyon of the Yellowstone.jpg', MEX: 'Chichen-Itza.jpg',
+  BLZ: 'The Great Blue Hole in Belize (Copernicus 2024-04-14).jpg', GTM: 'Tikal - Guatemala, Guatemala.jpg', SLV: 'Laguna cratérica del Volcán de Santa Ana - El Salvador.jpg', HND: 'Copanruinas.jpg',
+  NIC: 'Ometepe01.JPG', CRI: 'Arenal volcano. Costa Rica.jpg', PAN: 'Panama Canal, view from Miraflores Locks 2019-10-24-1.jpg',
+  BHS: 'Nassau, Bahamas aerial view.jpg', CUB: 'Malecon Havana.JPG', JAM: 'Blue Mountains, Jamaica.jpg', HTI: 'Citadelle Laferrière Aerial View.jpg',
+  DOM: 'Los Haitises.jpg', TTO: 'Maracas Bay, Trinidad.jpg'
 };
-const FLAG_CODE = { GEO:'ge', ARM:'am', AZE:'az', ESP:'es', PRT:'pt', AND:'ad', FRA:'fr', CHE:'ch', ITA:'it', DEU:'de', POL:'pl', UKR:'ua', MDA:'md', SVK:'sk', NOR:'no', FIN:'fi', SWE:'se', GRC:'gr', SRB:'rs', BGR:'bg', MNE:'me', MKD:'mk', ALB:'al', CHN:'cn', KOR:'kr', JPN:'jp', TWN:'tw', SAU:'sa', ARE:'ae', OMN:'om', JOR:'jo', IRQ:'iq', PSX:'ps', THA:'th', IDN:'id', MYS:'my', SGP:'sg', VNM:'vn', PHL:'ph' };
+const FLAG_CODE = { GEO:'ge', ARM:'am', AZE:'az', ESP:'es', PRT:'pt', AND:'ad', FRA:'fr', CHE:'ch', ITA:'it', DEU:'de', POL:'pl', UKR:'ua', MDA:'md', SVK:'sk', NOR:'no', FIN:'fi', SWE:'se', GRC:'gr', SRB:'rs', BGR:'bg', MNE:'me', MKD:'mk', ALB:'al', CHN:'cn', KOR:'kr', JPN:'jp', TWN:'tw', SAU:'sa', ARE:'ae', OMN:'om', JOR:'jo', IRQ:'iq', PSX:'ps', THA:'th', IDN:'id', MYS:'my', SGP:'sg', VNM:'vn', PHL:'ph', CAN:'ca', USA:'us', MEX:'mx', BLZ:'bz', GTM:'gt', SLV:'sv', HND:'hn', NIC:'ni', CRI:'cr', PAN:'pa', BHS:'bs', CUB:'cu', JAM:'jm', HTI:'ht', DOM:'do', TTO:'tt' };
+const COAT_SOURCE = {
+  GEO:'Greater coat of arms of Georgia.svg', ARM:'Coat of arms of Armenia.svg', AZE:'Emblem of Azerbaijan.svg', ESP:'Escudo de España (mazonado).svg', PRT:'Coat of arms of Portugal.svg', AND:'Coat of arms of Andorra.svg', FRA:'Arms of the French Republic.svg', CHE:'Coat of Arms of Switzerland (Pantone).svg', ITA:'Emblem of Italy.svg', DEU:'Coat of arms of Germany.svg', POL:'Coat of arms of Poland-official.svg', UKR:'Lesser Coat of Arms of Ukraine.svg', MDA:'Coat of arms of Moldova.svg', SVK:'Coat of arms of Slovakia.svg', NOR:'Coat of arms of Norway.svg', FIN:'Coat of arms of Finland.svg', SWE:'Coat of arms of Sweden.svg', GRC:'Coat of arms of Greece.svg', SRB:'Coat of arms of Serbia.svg', BGR:'Coat of arms of Bulgaria.svg', MNE:'Coat of arms of Montenegro.svg', MKD:'Coat of arms of North Macedonia.svg', ALB:'Coat of arms of Albania.svg', CHN:'National Emblem of the People’s Republic of China.svg', KOR:'Emblem of South Korea.svg', JPN:'Imperial Seal of Japan.svg', TWN:'National Emblem of the Republic of China.svg', SAU:'Emblem of Saudi Arabia.svg', ARE:'Emblem of the United Arab Emirates.svg', OMN:'National emblem of Oman.svg', JOR:'Coat of arms of Jordan.svg', IRQ:'Coat of arms of Iraq.svg', PSX:'Coat of arms of Palestine (official).svg', THA:'Emblem of Thailand.svg', IDN:'National emblem of Indonesia Garuda Pancasila.svg', MYS:'Coat of arms of Malaysia.svg', SGP:'Coat of arms of Singapore.svg', VNM:'Emblem of Vietnam.svg', PHL:'Coat of arms of the Philippines.svg',
+  CAN:'Coat of arms of Canada.svg', USA:'Great Seal of the United States (obverse).svg', MEX:'Coat of arms of Mexico.svg', BLZ:'Coat of arms of Belize.svg', GTM:'Coat of arms of Guatemala.svg', SLV:'Coat of arms of El Salvador.svg', HND:'Coat of arms of Honduras.svg', NIC:'Coat of arms of Nicaragua.svg', CRI:'Coat of arms of Costa Rica.svg', PAN:'Coat of arms of Panama.svg', BHS:'Coat of arms of the Bahamas.svg', CUB:'Coat of arms of Cuba.svg', JAM:'Coat of arms of Jamaica.svg', HTI:'Coat of arms of Haiti.svg', DOM:'Coat of arms of the Dominican Republic.svg', TTO:'Coat of arms of Trinidad and Tobago.svg'
+};
 
 const owner = new Map();
 for (const [key, regions] of Object.entries(REGIONS)) {
@@ -187,7 +212,6 @@ const america = {
 };
 for (const [id,[name,capital,fact,side='right',shift=0]] of Object.entries(america)) {
   CAPITALS[id]={name:capital,point:AMERICA.capitals[id],side,shift};
-  COUNTRIES[id]={name,summary:'Столица · '+capital,fact};
 }
 const CONTINENT_VIEW = Object.fromEntries(Object.entries(REGIONS).map(([key,regions])=>{
   const boxes=regions.map(r=>REGION_FOCUS[r.key]);
@@ -569,35 +593,39 @@ function showCountry(id) {
   document.getElementById('detailRegion').textContent = `${region.name.toLocaleUpperCase('ru')} / ${names[state.continent].toUpperCase()}`;
   document.getElementById('detailSummary').textContent = country.summary;
   document.getElementById('detailFact').textContent = country.fact;
+  document.getElementById('detailCapital').textContent = `СТОЛИЦА / ${country.capital || CAPITALS[id]?.name || '—'}`;
   document.getElementById('detailNumber').textContent = String(region.ids.indexOf(id)+1).padStart(2,'0');
-  const local = Boolean(america[id]);
-  detail.querySelector('.insignia').hidden = local;
-  document.getElementById('photoLink').hidden = local;
   const media=document.getElementById('detailMedia');
-  media.querySelector('svg')?.remove();
-  if (local) {
-    media.style.backgroundImage='linear-gradient(145deg,#72877e,#30453f)';
-    const outline=document.createElementNS('http://www.w3.org/2000/svg','svg');
-    outline.setAttribute('aria-hidden','true');
-    const path=worldMap.querySelector('path[data-id="'+id+'"]').cloneNode(false);
-    for(const key of ['role','class','style','tabindex','aria-label','data-id']) path.removeAttribute(key);
-    outline.append(path);
-    media.prepend(outline);
-    const {x,y,width,height}=worldMap.querySelector('path[data-id="'+id+'"]').getBBox();
-    if(width && height) outline.setAttribute('viewBox',[x,y,width,height].join(' '));
-  } else {
-    const flag = document.getElementById('detailFlag');
-    flag.src = `photos/flags/${FLAG_CODE[id]}.png`;
-    flag.alt = `Флаг: ${country.name}`;
-    document.getElementById('detailMedia').style.backgroundImage = `url("photos/${country.photo}")`;
-    document.getElementById('photoLink').href = `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(PHOTO_SOURCE[id]).replaceAll('%20','_')}`;
-    const coat = document.getElementById('detailCoat');
-    coat.hidden = false;
-    coat.src = `photos/coats/${id.toLowerCase()}.png`;
-    coat.alt = `Герб: ${country.name}`;
-    coat.onerror = () => { coat.hidden = true; document.getElementById('coatFallback').hidden = false; };
-    coat.onload = () => { document.getElementById('coatFallback').hidden = true; };
-  }
+  const detailPhotoLink = document.getElementById('photoLink');
+  detailPhotoLink.hidden = !PHOTO_SOURCE[id];
+  if (PHOTO_SOURCE[id]) detailPhotoLink.href = `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(PHOTO_SOURCE[id]).replaceAll('%20','_')}`;
+  media.style.backgroundImage = 'linear-gradient(145deg,#72877e,#30453f)';
+  const photo = new Image();
+  photo.onload = () => { if (state.country === id) media.style.backgroundImage = `url("photos/${country.photo}")`; };
+  photo.src = `photos/${country.photo}`;
+  const flag = document.getElementById('detailFlag');
+  const flagFallback = document.getElementById('flagFallback');
+  flag.hidden = false;
+  flagFallback.hidden = true;
+  flag.alt = `Флаг: ${country.name}`;
+  flag.onerror = () => {
+    if (state.country !== id) return;
+    flag.hidden = true;
+    flagFallback.textContent = FLAG_CODE[id] ? String.fromCodePoint(...FLAG_CODE[id].toUpperCase().split('').map(char => 127397 + char.charCodeAt(0))) : '⚑';
+    flagFallback.hidden = false;
+  };
+  flag.src = `photos/flags/${FLAG_CODE[id] || ''}.png`;
+  const coat = document.getElementById('detailCoat');
+  const coatFallback = document.getElementById('coatFallback');
+  const coatLabel = document.getElementById('coatLabel');
+  coatLabel.textContent = country.emblemLabel || 'ГЕРБ';
+  coatFallback.textContent = country.emblemLabel ? 'Эмблема недоступна' : 'Герб недоступен';
+  coat.hidden = false;
+  coatFallback.hidden = true;
+  coat.alt = `${country.emblemLabel || 'Герб'}: ${country.name}`;
+  coat.onerror = () => { if (state.country === id) { coat.hidden = true; coatFallback.hidden = false; } };
+  coat.src = `photos/coats/${id.toLowerCase()}.png`;
+  coat.onload = () => { if (state.country === id) coatFallback.hidden = true; };
   app.inert = true;
   detail.hidden = false;
   detail.classList.remove('is-refreshing');

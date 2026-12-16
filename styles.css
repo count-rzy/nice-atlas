@@ -130,4 +130,7 @@
 @media(max-width:600px){.directions .continent-select{grid-template-columns:1fr 2.3fr 18px}}
 .intro-metrics span,.selection-count,.selection-meta,.selection-subline,.map-overlay-coords,.map-scale,.map-hint,.selection-foot,.detail-label{color:#505b55}
 @media(min-width:761px) and (max-width:1000px){.directions .continent-select{padding:7px;grid-template-columns:1fr 12px}.directions .continent-select-small{letter-spacing:.04em}}
-.detail-media>svg{position:absolute;inset:16% 10% auto;width:80%;height:43%;fill:#dae3d9}
+.detail-capital{margin:18px 0 -14px;font-size:10px;font-weight:700;letter-spacing:.13em;color:#747e77}
+.flag-fallback{width:84px;height:55px;display:grid;place-items:center;border:1px solid #e6e6e1;background:#fff;font-size:42px;line-height:1}
+.coat-fallback{max-width:120px;font-size:13px;line-height:1.4;color:var(--red)}
+@media(max-width:560px){.detail-capital{margin:4px 0 -12px;font-size:9px}.flag-fallback{width:72px;height:48px;font-size:38px}}

@@ -50,3 +50,26 @@ Converted from EPS to SVG by: Oren neu dag; лицензия: Public domain.
 - **sgp.png** — [File:Coat of arms of Singapore.svg](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Singapore.svg); автор: см. страницу файла; лицензия: CC BY-SA 3.0.
 - **vnm.png** — [File:Emblem of Vietnam.svg](https://commons.wikimedia.org/wiki/File:Emblem_of_Vietnam.svg); автор: Bùi Trang Chước; лицензия: Public domain.
 - **phl.png** — [File:Coat of arms of the Philippines.svg](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_Philippines.svg); автор: Galo Ocampo; лицензия: Public domain.
+
+# Гербы и государственные эмблемы Северной Америки
+
+Источники, авторы и лицензии указаны по метаданным Wikimedia Commons. Для США используется Большая печать — официальная государственная эмблема.
+
+- **can.png** — [Coat of arms of Canada.svg](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Canada.svg); автор: см. страницу файла; лицензия: CC BY-SA 4.0.
+- **usa.png** — [Great Seal of the United States (obverse).svg](https://commons.wikimedia.org/wiki/File:Great_Seal_of_the_United_States_(obverse).svg); автор: U.S. Government; лицензия: Public domain.
+- **mex.png** — [Coat of arms of Mexico.svg](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Mexico.svg); автор: Omar Alejandro Covarrubias Neri based on the arms by Francisco Eppens Helguera (1968) and Juan Manuel Gabino Villascán.; лицензия: Public domain.
+- **blz.png** — [Coat of arms of Belize.svg](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Belize.svg); автор: Original by Caleb Moore
+
+Extracted by Himasaram; лицензия: Public domain.
+- **gtm.png** — [Coat of arms of Guatemala.svg](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Guatemala.svg); автор: User:K21edgo; лицензия: Public domain.
+- **slv.png** — [Coat of arms of El Salvador.svg](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_El_Salvador.svg); автор: See File history below for details.; лицензия: Public domain.
+- **hnd.png** — [Coat of arms of Honduras.svg](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Honduras.svg); автор: Kes47; лицензия: Public domain.
+- **nic.png** — [Coat of arms of Nicaragua.svg](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Nicaragua.svg); автор: см. страницу файла; лицензия: Attribution.
+- **cri.png** — [Coat of arms of Costa Rica.svg](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Costa_Rica.svg); автор: original from xrmap flag collection 2.9, HansenBCN; лицензия: Public domain.
+- **pan.png** — [Coat of arms of Panama.svg](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Panama.svg); автор: Milenioscuro; лицензия: Public domain.
+- **bhs.png** — [Coat of arms of the Bahamas.svg](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_Bahamas.svg); автор: Autor of SVG image: Ivangricenko; лицензия: Public domain.
+- **cub.png** — [Coat of arms of Cuba.svg](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Cuba.svg); автор: Miguel Teurbe Tolón; лицензия: Public domain.
+- **jam.png** — [Coat of arms of Jamaica.svg](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Jamaica.svg); автор: William Sancroft; лицензия: Public domain.
+- **hti.png** — [Coat of arms of Haiti.svg](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Haiti.svg); автор: Lokal_Profil and Myriam Thyes; лицензия: Public domain.
+- **dom.png** — [Coat of arms of the Dominican Republic.svg](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_Dominican_Republic.svg); автор: See File history below for details.; лицензия: Public domain.
+- **tto.png** — [Coat of arms of Trinidad and Tobago.svg](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Trinidad_and_Tobago.svg); автор: BaronJaguar; лицензия: CC BY 4.0.

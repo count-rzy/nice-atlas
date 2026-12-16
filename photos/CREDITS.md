@@ -41,3 +41,47 @@
 - **singapore.jpg** — [Gardens by the Bay, Marina Bay, Singapur, 2023-08-19, DD 14-16 HDR.jpg](https://commons.wikimedia.org/wiki/File:Gardens_by_the_Bay,_Marina_Bay,_Singapur,_2023-08-19,_DD_14-16_HDR.jpg); автор: Diego Delso; лицензия: CC BY-SA 4.0.
 - **vietnam.jpg** — [Hạ Long Bay Panorama, Vietnam.jpg](https://commons.wikimedia.org/wiki/File:H%E1%BA%A1_Long_Bay_Panorama,_Vietnam.jpg); автор: Mustang Joe; лицензия: CC0.
 - **philippines.jpg** — [El Nido Bay, Island lagoon, Tropical lagoon, Palawan, Philippines.jpg](https://commons.wikimedia.org/wiki/File:El_Nido_Bay,_Island_lagoon,_Tropical_lagoon,_Palawan,_Philippines.jpg); автор: Vyacheslav Argenberg; лицензия: CC BY 4.0.
+
+# Фотографии Северной Америки
+
+Атрибуция получена из метаданных Wikimedia Commons API. Фотографии подготовлены как локальные изображения шириной до 1600 пикселей.
+
+- **canada.jpg** — [Moraine Lake.jpg](https://commons.wikimedia.org/wiki/File:Moraine_Lake.jpg); автор: Mike Boehmer; лицензия: CC BY 2.0.
+- **united-states.jpg** — [Grand canyon of the Yellowstone.jpg](https://commons.wikimedia.org/wiki/File:Grand_canyon_of_the_Yellowstone.jpg); автор: Ghyoungb01; лицензия: CC0.
+- **mexico.jpg** — [Chichen-Itza.jpg](https://commons.wikimedia.org/wiki/File:Chichen-Itza.jpg); автор: Berenice Lara Ramírez; лицензия: CC BY-SA 4.0.
+- **belize.jpg** — [The Great Blue Hole in Belize (Copernicus 2024-04-14).jpg](https://commons.wikimedia.org/wiki/File:The_Great_Blue_Hole_in_Belize_(Copernicus_2024-04-14).jpg); автор: European Union, Copernicus Sentinel-2 imagery; лицензия: Attribution.
+- **guatemala.jpg** — [Tikal - Guatemala, Guatemala.jpg](https://commons.wikimedia.org/wiki/File:Tikal_-_Guatemala%2C_Guatemala.jpg); автор: meg and rahul; лицензия: CC BY 2.0.
+- **el-salvador.jpg** — [Laguna cratérica del Volcán de Santa Ana - El Salvador.jpg](https://commons.wikimedia.org/wiki/File:Laguna_crat%C3%A9rica_del_Volc%C3%A1n_de_Santa_Ana_-_El_Salvador.jpg); автор: Erneestoo; лицензия: CC BY-SA 4.0.
+- **honduras.jpg** — [Copanruinas.jpg](https://commons.wikimedia.org/wiki/File:Copanruinas.jpg); автор: me, Bamse; лицензия: CC BY-SA 3.0.
+- **nicaragua.jpg** — [Ometepe01.JPG](https://commons.wikimedia.org/wiki/File:Ometepe01.JPG); автор: Stoschmidt; лицензия: CC BY 3.0.
+- **costa-rica.jpg** — [Arenal volcano. Costa Rica.jpg](https://commons.wikimedia.org/wiki/File:Arenal_volcano._Costa_Rica.jpg); автор: Leonora (Ellie) Enking; лицензия: CC BY-SA 2.0.
+- **panama.jpg** — [Panama Canal, view from Miraflores Locks 2019-10-24-1.jpg](https://commons.wikimedia.org/wiki/File:Panama_Canal%2C_view_from_Miraflores_Locks_2019-10-24-1.jpg); автор: Alexey Komarov; лицензия: CC BY-SA 4.0.
+- **bahamas.jpg** — [Nassau, Bahamas aerial view.jpg](https://commons.wikimedia.org/wiki/File:Nassau%2C_Bahamas_aerial_view.jpg); автор: Quintin Soloviev; лицензия: CC BY 4.0.
+- **cuba.jpg** — [Malecon Havana.JPG](https://commons.wikimedia.org/wiki/File:Malecon_Havana.JPG); автор: Maxime Felder; лицензия: CC BY 2.0.
+- **jamaica.jpg** — [Blue Mountains, Jamaica.jpg](https://commons.wikimedia.org/wiki/File:Blue_Mountains%2C_Jamaica.jpg); автор: Wolmadrian; лицензия: Public domain.
+- **haiti.jpg** — [Citadelle Laferrière Aerial View.jpg](https://commons.wikimedia.org/wiki/File:Citadelle_Laferri%C3%A8re_Aerial_View.jpg); автор: SPC Gibran Torres, United States Army; лицензия: Public domain.
+- **dominican-republic.jpg** — [Los Haitises.jpg](https://commons.wikimedia.org/wiki/File:Los_Haitises.jpg); автор: Rachel Docherty; лицензия: CC BY 2.0.
+- **trinidad-and-tobago.jpg** — [Maracas Bay, Trinidad.jpg](https://commons.wikimedia.org/wiki/File:Maracas_Bay%2C_Trinidad.jpg); автор: (WT-en) MMKK at English Wikivoyage; лицензия: Public domain.
+
+# Флаги Северной Америки
+
+Файлы флагов преобразованы из SVG в PNG миниатюры Wikimedia Commons; авторы и лицензии приведены по метаданным Commons.
+
+- **ca.png** — [Flag of Canada.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Canada.svg); автор: Created by George F. G. Stanley /  E Pluribus Anthony / User:Mzajac; лицензия: Public domain.
+- **us.png** — [Flag of the United States.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States.svg); автор: Uploaded by Dbenbenn; edited by users such as Zscout370, Jacobolus, Indolences, and Technion.; лицензия: Public domain.
+- **mx.png** — [Flag of Mexico.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Mexico.svg); автор: Omar Alejandro Covarrubias Neri, 9 April 2006. Based on the 1968 arms by Francisco Eppens Helguera and Juan Manuel Gabino Villascán.; лицензия: Public domain.
+- **bz.png** — [Flag of Belize.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Belize.svg); автор: Caleb Moore; лицензия: Public domain.
+- **gt.png** — [Flag of Guatemala.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Guatemala.svg); автор: K21edgo; лицензия: Public domain.
+- **sv.png** — [Flag of El Salvador.svg](https://commons.wikimedia.org/wiki/File:Flag_of_El_Salvador.svg); автор: See File history below for details.; лицензия: Public domain.
+- **hn.png** — [Flag of Honduras.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Honduras.svg); автор: Kes47; лицензия: Public domain.
+- **ni.png** — [Flag of Nicaragua.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Nicaragua.svg); автор: C records; лицензия: Public domain.
+- **cr.png** — [Flag of Costa Rica.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Costa_Rica.svg); автор: See File history below for details.; лицензия: Public domain.
+- **pa.png** — [Flag of Panama.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Panama.svg); автор: Zscout370 et al.; лицензия: Public domain.
+- **bs.png** — [Flag of the Bahamas.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Bahamas.svg); автор: Government of Bahamas; лицензия: Public domain.
+- **cu.png** — [Flag of Cuba.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Cuba.svg); автор: Miguel Teurbe Tolón and Narciso López; лицензия: Public domain.
+- **jm.png** — [Flag of Jamaica.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Jamaica.svg); автор: The SVG code is valid. This vector image was created with Inkscape by SKopp, and then manually edited by Zscout370, Madden and others.; лицензия: Public domain.
+- **ht.png** — [Flag of Haiti.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Haiti.svg); автор: (colours and size changes of the now deleted versions) Madden, Vzb83, Denelson83, Chanheigeorge, Zscout370 and Nightstallion
+
+Coat of arms :Lokal_Profil and Myriam Thyes; лицензия: Public domain.
+- **do.png** — [Flag of the Dominican Republic.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Dominican_Republic.svg); автор: Juan Pablo Duarte; лицензия: Public domain.
+- **tt.png** — [Flag of Trinidad and Tobago.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Trinidad_and_Tobago.svg); автор: See File history, below, for details.; лицензия: Public domain.
