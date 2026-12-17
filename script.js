@@ -448,25 +448,85 @@ function updateMapClasses() {
 const artsakhViewer=document.getElementById('artsakhViewer');
 const heritageLabel=document.getElementById('heritageLabel');
 heritageLabel.onclick=openHistory;
-function openHistory(){
-  resetArtsakhView();
+
+function openHistory() {
   artsakhViewer.showModal();
+  resetArtsakhView();
   remember();
 }
+
 artsakhViewer.onclose=()=>{
   if(!restoring && history.state?.heritage && !artsakhViewer.open) history.back();
 };
 const artsakhImage=document.getElementById('artsakhMap');
 let artsakhZoom=1,artsakhX=0,artsakhY=0,artsakhPointer=null;
-function updateArtsakhView(){artsakhImage.style.transform=`translate(${artsakhX}px,${artsakhY}px) scale(${artsakhZoom})`}
+
+function updateArtsakhView() {
+  const width = artsakhViewport.clientWidth;
+  const height = artsakhViewport.clientHeight;
+
+  const imageWidth = artsakhImage.naturalWidth;
+  const imageHeight = artsakhImage.naturalHeight;
+
+  if (!width || !height || !imageWidth || !imageHeight) return;
+
+  const fit = Math.min(
+    width / imageWidth,
+    height / imageHeight
+  );
+
+  const scaledWidth = imageWidth * fit * artsakhZoom;
+  const scaledHeight = imageHeight * fit * artsakhZoom;
+
+  const maxX = Math.max(0, (scaledWidth - width) / 2);
+  const maxY = Math.max(0, (scaledHeight - height) / 2);
+
+  artsakhX = Math.max(-maxX, Math.min(maxX, artsakhX));
+  artsakhY = Math.max(-maxY, Math.min(maxY, artsakhY));
+
+  artsakhImage.style.transform =
+    `translate(${artsakhX}px, ${artsakhY}px) scale(${artsakhZoom})`;
+}
+
 function resetArtsakhView(){artsakhZoom=1;artsakhX=0;artsakhY=0;updateArtsakhView()}
 document.getElementById('artsakhZoomIn').onclick=()=>{artsakhZoom=Math.min(3,artsakhZoom*1.25);updateArtsakhView()};
 document.getElementById('artsakhZoomOut').onclick=()=>{artsakhZoom=Math.max(1,artsakhZoom/1.25);if(artsakhZoom===1){artsakhX=0;artsakhY=0}updateArtsakhView()};
 document.getElementById('artsakhReset').onclick=resetArtsakhView;
 document.getElementById('artsakhClose').onclick=()=>artsakhViewer.close();
 const artsakhViewport=document.getElementById('artsakhViewport');
-artsakhViewport.onpointerdown=event=>{if(event.target.closest('button'))return;artsakhPointer=[event.pointerId,event.clientX,event.clientY,artsakhX,artsakhY];artsakhViewport.setPointerCapture(event.pointerId)};
-artsakhViewport.onpointermove=event=>{if(!artsakhPointer||event.pointerId!==artsakhPointer[0])return;artsakhX=artsakhPointer[3]+event.clientX-artsakhPointer[1];artsakhY=artsakhPointer[4]+event.clientY-artsakhPointer[2];updateArtsakhView()};
+
+const artsakhResizeObserver = new ResizeObserver(() => {
+  updateArtsakhView();
+});
+
+artsakhResizeObserver.observe(artsakhViewport);
+
+artsakhViewport.onpointerdown = event => {
+  if (artsakhZoom <= 1 || (event.pointerType === 'mouse' && event.button !== 0)) return;
+
+  artsakhPointer = [
+    event.pointerId,
+    event.clientX,
+    event.clientY,
+    artsakhX,
+    artsakhY
+  ];
+
+  artsakhViewport.setPointerCapture(event.pointerId);
+};
+
+artsakhViewport.onpointermove = event => {
+  if (!artsakhPointer || event.pointerId !== artsakhPointer[0]) return;
+
+  artsakhX += event.clientX - artsakhPointer[1];
+  artsakhY += event.clientY - artsakhPointer[2];
+
+  artsakhPointer[1] = event.clientX;
+  artsakhPointer[2] = event.clientY;
+
+  updateArtsakhView();
+};
+
 artsakhViewport.onpointerup=()=>artsakhPointer=null;
 artsakhViewport.onpointercancel=()=>artsakhPointer=null;
 artsakhViewport.onkeydown=event=>{const step=event.shiftKey?60:25;const moves={ArrowLeft:[step,0],ArrowRight:[-step,0],ArrowUp:[0,step],ArrowDown:[0,-step]};if(moves[event.key]){event.preventDefault();artsakhX+=moves[event.key][0];artsakhY+=moves[event.key][1];updateArtsakhView()}};
